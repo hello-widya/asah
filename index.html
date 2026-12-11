@@ -13,6 +13,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>ASAH - Asah Skill, Akhlak &amp; Hati</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237C5CFA'/%3E%3Cstop offset='100%25' stop-color='%23FF6B9D'/%3E%3C/linearGradient%3E%3ClinearGradient id='s' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFF07C'/%3E%3Cstop offset='60%25' stop-color='%23FFC837'/%3E%3Cstop offset='100%25' stop-color='%23FF9F1C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 14 L38.5 27.5 L53 29.5 L42.5 39.5 L45 54 L32 47 L19 54 L21.5 39.5 L11 29.5 L25.5 27.5 Z' fill='url(%23s)' stroke='%23FFF7B2' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M32 14 C28 8 22 9 23 14 C27 15 30 14.5 32 14 Z' fill='%2334D399'/%3E%3Cpath d='M32 14 C36 7 43 9 41 14 C37 15.5 34 14.5 32 14 Z' fill='%2310B981'/%3E%3Ccircle cx='27.5' cy='35' r='2' fill='%232B2640'/%3E%3Ccircle cx='36.5' cy='35' r='2' fill='%232B2640'/%3E%3Cpath d='M29 39.5 Q32 42.5 35 39.5' stroke='%232B2640' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<script>
+(function(){try{var t=localStorage.getItem('asah_theme');
+if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';
+if(t==='dark'){document.documentElement.classList.add('dark');
+var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content','#17142A');}}catch(e){}})();
+</script>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -304,6 +310,124 @@
     .app-shell { max-width: 960px; }
     .bottom-nav .nav-btn { font-size: 12px; }
   }
+
+  /* ===== Mode gelap ===== */
+  html.dark { color-scheme: dark; }
+  html.dark body { background: #0F0D1A; color: #ECE9FA; }
+  html.dark .app-shell { background: #17142A; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  html.dark .soft-card { background: #221D3A; border-color: #332D55; box-shadow: 0 8px 24px rgba(0,0,0,.28); }
+  html.dark .bg-white { background-color: #221D3A; }
+  html.dark .bg-white\/95 { background-color: rgba(34,29,58,.95); }
+  html.dark .glossy-track-light { background: #332D55; }
+  html.dark .bottom-nav { background: rgba(23,20,42,.96); border-color: #332D55; box-shadow: 0 -10px 30px rgba(0,0,0,.35); }
+  html.dark .nav-btn { color: #8D88AE; }
+  html.dark .nav-btn.active { color: #C4B5FD; background: #2D2750; }
+  html.dark input, html.dark textarea, html.dark select { color: #ECE9FA; }
+  html.dark ::placeholder { color: #8D88AE; opacity: 1; }
+  html.dark .border-amber-200\/80 { border-color: #6B5424; }
+  html.dark .bg-purple-100\/90 { background-color: #33275F; }
+  html.dark .bg-amber-100{background-color:#4F3E1C}
+  html.dark .bg-amber-50{background-color:#4F3E1C}
+  html.dark .bg-amber-50\/40{background-color:#4F3E1C}
+  html.dark .bg-amber-50\/70{background-color:#4F3E1C}
+  html.dark .bg-emerald-100{background-color:#1B4636}
+  html.dark .bg-emerald-50{background-color:#1B4636}
+  html.dark .bg-emerald-50\/40{background-color:#1B4636}
+  html.dark .bg-indigo-100{background-color:#2B2D63}
+  html.dark .bg-indigo-50{background-color:#2B2D63}
+  html.dark .bg-orange-100{background-color:#55341C}
+  html.dark .bg-pink-100{background-color:#522742}
+  html.dark .bg-pink-50{background-color:#522742}
+  html.dark .bg-pink-50\/70{background-color:#522742}
+  html.dark .bg-purple-100{background-color:#33275F}
+  html.dark .bg-purple-100\/90{background-color:#33275F}
+  html.dark .bg-purple-50{background-color:#33275F}
+  html.dark .bg-purple-50\/70{background-color:#33275F}
+  html.dark .bg-rose-50{background-color:#55283A}
+  html.dark .bg-sky-100{background-color:#1F4560}
+  html.dark .bg-sky-50{background-color:#1F4560}
+  html.dark .bg-slate-100{background-color:#302B4C}
+  html.dark .bg-slate-50{background-color:#2A2644}
+  html.dark .border-amber-200{border-color:#6B5424}
+  html.dark .border-amber-200\/70{border-color:#6B5424}
+  html.dark .border-amber-200\/80{border-color:#6B5424}
+  html.dark .border-amber-300{border-color:#6B5424}
+  html.dark .border-emerald-300{border-color:#3D3660}
+  html.dark .border-indigo-100{border-color:#3D3660}
+  html.dark .border-indigo-100\/80{border-color:#3D3660}
+  html.dark .border-indigo-200{border-color:#3D3660}
+  html.dark .border-pink-200{border-color:#3D3660}
+  html.dark .border-purple-100{border-color:#3D3660}
+  html.dark .border-purple-200{border-color:#3D3660}
+  html.dark .border-rose-300{border-color:#3D3660}
+  html.dark .border-sky-200{border-color:#3D3660}
+  html.dark .border-sky-200\/80{border-color:#3D3660}
+  html.dark .border-slate-100{border-color:#3D3660}
+  html.dark .border-slate-200{border-color:#3D3660}
+  html.dark .hover\:bg-amber-100:hover{background-color:#4F3E1C}
+  html.dark .hover\:bg-indigo-100:hover{background-color:#2B2D63}
+  html.dark .hover\:bg-indigo-50:hover{background-color:#2B2D63}
+  html.dark .hover\:bg-purple-200:hover{background-color:#3F3368}
+  html.dark .hover\:bg-purple-200\/80:hover{background-color:#3F3368}
+  html.dark .hover\:bg-purple-50:hover{background-color:#33275F}
+  html.dark .hover\:bg-rose-100:hover{background-color:#55283A}
+  html.dark .hover\:bg-slate-200:hover{background-color:#3A3560}
+  html.dark .hover\:border-indigo-300:hover{border-color:#3D3660}
+  html.dark .hover\:border-purple-200:hover{border-color:#3D3660}
+  html.dark .hover\:text-purple-700:hover{color:#C4B5FD}
+  html.dark .text-amber-600{color:#FCD34D}
+  html.dark .text-amber-700{color:#FCD34D}
+  html.dark .text-amber-800{color:#FCD34D}
+  html.dark .text-emerald-600{color:#6EE7B7}
+  html.dark .text-emerald-700{color:#6EE7B7}
+  html.dark .text-emerald-800{color:#6EE7B7}
+  html.dark .text-indigo-600{color:#A5B4FC}
+  html.dark .text-indigo-700{color:#A5B4FC}
+  html.dark .text-orange-600{color:#FDBA74}
+  html.dark .text-pink-600{color:#F9A8D4}
+  html.dark .text-pink-700{color:#F9A8D4}
+  html.dark .text-purple-500{color:#C4B5FD}
+  html.dark .text-purple-600{color:#C4B5FD}
+  html.dark .text-purple-700{color:#C4B5FD}
+  html.dark .text-purple-800{color:#C4B5FD}
+  html.dark .text-rose-500{color:#FDA4AF}
+  html.dark .text-rose-600{color:#FDA4AF}
+  html.dark .text-rose-800{color:#FDA4AF}
+  html.dark .text-sky-600{color:#7DD3FC}
+  html.dark .text-sky-700{color:#7DD3FC}
+  html.dark .text-slate-400{color:#8D88AE}
+  html.dark .text-slate-500{color:#AAA5C8}
+  html.dark .text-slate-600{color:#CFCBE6}
+  html.dark .text-slate-700{color:#E2DFF3}
+  html.dark .text-slate-800{color:#F1EFFB}
+  html.dark .text-teal-600{color:#5EEAD4}
+  html.dark .from-amber-100{--tw-gradient-from:#4F3E1C var(--tw-gradient-from-position);--tw-gradient-to:#4F3E1C00 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}
+  html.dark .from-amber-300{--tw-gradient-from:#4F3E1C var(--tw-gradient-from-position);--tw-gradient-to:#4F3E1C00 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}
+  html.dark .from-emerald-100{--tw-gradient-from:#1B4636 var(--tw-gradient-from-position);--tw-gradient-to:#1B463600 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}
+  html.dark .from-indigo-100{--tw-gradient-from:#2B2D63 var(--tw-gradient-from-position);--tw-gradient-to:#2B2D6300 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}
+  html.dark .from-indigo-50\/60{--tw-gradient-from:#2B2D63 var(--tw-gradient-from-position);--tw-gradient-to:#2B2D6300 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}
+  html.dark .from-orange-100{--tw-gradient-from:#55341C var(--tw-gradient-from-position);--tw-gradient-to:#55341C00 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}
+  html.dark .from-pink-100{--tw-gradient-from:#522742 var(--tw-gradient-from-position);--tw-gradient-to:#52274200 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}
+  html.dark .from-purple-100{--tw-gradient-from:#33275F var(--tw-gradient-from-position);--tw-gradient-to:#33275F00 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}
+  html.dark .from-purple-200{--tw-gradient-from:#33275F var(--tw-gradient-from-position);--tw-gradient-to:#33275F00 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}
+  html.dark .from-rose-100{--tw-gradient-from:#55283A var(--tw-gradient-from-position);--tw-gradient-to:#55283A00 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}
+  html.dark .from-sky-100{--tw-gradient-from:#1F4560 var(--tw-gradient-from-position);--tw-gradient-to:#1F456000 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}
+  html.dark .from-teal-100{--tw-gradient-from:#1B4846 var(--tw-gradient-from-position);--tw-gradient-to:#1B484600 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}
+  html.dark .from-violet-100{--tw-gradient-from:#38296B var(--tw-gradient-from-position);--tw-gradient-to:#38296B00 var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}
+  html.dark .to-amber-200{--tw-gradient-to:#5D4D2E var(--tw-gradient-to-position)}
+  html.dark .to-blue-200{--tw-gradient-to:#344775 var(--tw-gradient-to-position)}
+  html.dark .to-cyan-200{--tw-gradient-to:#2D535F var(--tw-gradient-to-position)}
+  html.dark .to-emerald-200{--tw-gradient-to:#2D5446 var(--tw-gradient-to-position)}
+  html.dark .to-green-200{--tw-gradient-to:#34583C var(--tw-gradient-to-position)}
+  html.dark .to-indigo-200{--tw-gradient-to:#3B3D6F var(--tw-gradient-to-position)}
+  html.dark .to-orange-200{--tw-gradient-to:#62442E var(--tw-gradient-to-position)}
+  html.dark .to-pink-200{--tw-gradient-to:#5F3851 var(--tw-gradient-to-position)}
+  html.dark .to-purple-200{--tw-gradient-to:#43386B var(--tw-gradient-to-position)}
+  html.dark .to-purple-50\/60{--tw-gradient-to:#43386B var(--tw-gradient-to-position)}
+  html.dark .to-rose-200{--tw-gradient-to:#623949 var(--tw-gradient-to-position)}
+  html.dark .to-sky-50\/60{--tw-gradient-to:#30536C var(--tw-gradient-to-position)}
+  html.dark .to-teal-200{--tw-gradient-to:#2D5654 var(--tw-gradient-to-position)}
+  html.dark .to-yellow-200{--tw-gradient-to:#585131 var(--tw-gradient-to-position)}
 </style>
 </head>
 <body>
@@ -349,6 +473,11 @@
         <button id="closeDrawerBtn" class="w-9 h-9 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center font-bold hover:bg-slate-200">✕</button>
       </div>
 
+
+      <div class="flex gap-2 mb-5">
+        <button id="themeBtn" type="button" aria-label="Mode terang/gelap" title="Mode terang/gelap" class="flex-1 h-11 rounded-2xl bg-slate-50 border border-purple-100 text-slate-600 flex items-center justify-center active:scale-95 transition"></button>
+        <button id="syncBtn" type="button" aria-label="Sinkron" title="Sinkron" class="flex-1 h-11 rounded-2xl bg-slate-50 border border-purple-100 text-slate-600 flex items-center justify-center active:scale-95 transition"></button>
+      </div>
       <p class="text-[11px] uppercase tracking-wider font-extrabold text-slate-400 mb-2 px-2">Explore Pages</p>
       <div class="space-y-1.5">
         <button data-go="home" class="drawer-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-left font-bold text-slate-700 hover:bg-purple-50 hover:text-purple-700 transition">
@@ -453,8 +582,9 @@
     <!-- Top Header Row -->
     <div class="flex items-center justify-between mb-4">
       <div class="flex items-center gap-2.5">
-        <button id="openDrawerBtn" aria-label="Menu" class="w-11 h-11 rounded-2xl bg-white shadow-sm border border-purple-100 flex items-center justify-center text-slate-700 hover:bg-purple-50 active:scale-95 transition">
+        <button id="openDrawerBtn" aria-label="Menu" class="relative w-11 h-11 rounded-2xl bg-white shadow-sm border border-purple-100 flex items-center justify-center text-slate-700 hover:bg-purple-50 active:scale-95 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h12M4 17h16"/></svg>
+          <span id="syncDot" style="display:none;position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;border:2px solid #fff"></span>
         </button>
 
         <!-- ASAH Mini Brand Pill -->
@@ -3299,6 +3429,25 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
 
   // Initial Render
   renderAll();
+})();
+</script>
+<script>
+(() => {
+  const SUN = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  const MOON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13.5A8.5 8.5 0 1 1 10.5 3a7 7 0 0 0 10.5 10.5z"/></svg>';
+  const root = document.documentElement, btn = document.getElementById('themeBtn');
+  const paint = () => {
+    const dark = root.classList.contains('dark');
+    btn.innerHTML = dark ? SUN : MOON;            // ikon = mode yang akan dituju
+    const m = document.querySelector('meta[name=theme-color]');
+    if (m) m.setAttribute('content', dark ? '#17142A' : '#F6F4FF');
+  };
+  btn.onclick = () => {
+    const dark = root.classList.toggle('dark');
+    try { localStorage.setItem('asah_theme', dark ? 'dark' : 'light'); } catch (e) {}
+    paint();
+  };
+  paint();
 })();
 </script>
 <script src="sync.js"></script>
