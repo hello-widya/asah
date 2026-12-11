@@ -428,6 +428,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
   html.dark .to-sky-50\/60{--tw-gradient-to:#30536C var(--tw-gradient-to-position)}
   html.dark .to-teal-200{--tw-gradient-to:#2D5654 var(--tw-gradient-to-position)}
   html.dark .to-yellow-200{--tw-gradient-to:#585131 var(--tw-gradient-to-position)}
+  html.dark .border-rose-200{border-color:#6B2D3C}
 </style>
 </head>
 <body>
@@ -1151,7 +1152,9 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
       <span class="text-xl">⏰</span>
     </div>
 
-    <div class="soft-card p-4 mb-5">
+    <div id="schedMount" class="mb-5"></div>
+
+    <div class="hidden">
       <p class="text-xs font-extrabold text-slate-500 mb-2.5">Add a gentle class or activity reminder:</p>
       <input id="scheduleName" type="text" placeholder="Class or activity name..." class="w-full bg-slate-50 border border-purple-100 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-slate-700 mb-2.5 focus:outline-none focus:border-indigo-400">
       <div class="flex gap-2">
@@ -1160,7 +1163,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
       </div>
     </div>
 
-    <div id="scheduleList" class="space-y-2.5"></div>
+    <div id="scheduleList" class="hidden"></div>
   </section>
 
   <!-- ==================== PAGE 9: GRADE 3 SEMESTER 2 MINI GAMES ==================== -->
@@ -1940,6 +1943,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
 
   // ==================== RENDER FUNCTIONS ====================
   function renderMissions() {
+    window.ASAHX && ASAHX.render();
     const d = today();
     const filtered = missions.filter(m => {
       const isDone = !!d.missions[m.name];
@@ -2382,6 +2386,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
   }
 
   function renderSchedules() {
+    window.ASAHX && ASAHX.render();
     $('scheduleList').innerHTML = db.schedules.length
       ? db.schedules.slice().sort((a, b) => a.time.localeCompare(b.time)).map((e, i) => `
           <div class="soft-card p-3.5 flex items-center justify-between gap-3">
@@ -2395,6 +2400,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
   }
 
   function renderAll() {
+    window.ASAHX && ASAHX.render();
     const d = today();
     const mc = checkedCount(d.missions);
     const bc = checkedCount(d.bites);
@@ -3415,6 +3421,7 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
   // Hook untuk sync.js
   window.ASAH = {
     get: () => db,
+    save, renderAll, go, esc, toast: showToast, missions,
     apply: (remote, ts) => {
       const ai = db.aiConfig;            // API key Gemini tetap lokal
       db = remote;
@@ -3450,6 +3457,7 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
   paint();
 })();
 </script>
+<script src="manage.js"></script>
 <script src="sync.js"></script>
 </body>
 </html>
