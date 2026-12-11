@@ -9,13 +9,25 @@
   let pass = localStorage.getItem(PASS_KEY) || '';
   let timer = null, busy = false, dirty = false;
 
-  // Tombol status kecil (ketuk = sinkron sekarang / isi passcode)
-  const pill = document.createElement('button');
-  pill.style.cssText = 'position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);right:8px;z-index:60;' +
-    'font:800 11px Nunito,system-ui,sans-serif;padding:4px 9px;border-radius:999px;border:1.5px solid #E4DEFF;' +
-    'background:rgba(255,255,255,.92);color:#5B3CE6;box-shadow:0 2px 8px rgba(91,60,230,.12)';
-  document.body.appendChild(pill);
-  const status = t => (pill.textContent = t);
+  // Status sinkron: ikon di menu samping + titik kecil di tombol menu kalau perlu perhatian
+  const svg = p => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>';
+  const CLOUD = '<path d="M7 18a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17 8.5a4.5 4.5 0 0 1 .5 9.5H7z"/>';
+  const ICON = {
+    ok:   svg(CLOUD + '<path d="m9.5 13 2 2 3.5-3.5"/>'),
+    busy: svg(CLOUD + '<path d="M12 11v4M10 13l2 2 2-2"/>'),
+    off:  svg(CLOUD + '<path d="M3 3l18 18"/>'),
+    lock: svg('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>')
+  };
+  const TIP = { ok: 'Tersinkron', busy: 'Menyinkronkan…', off: 'Offline - ketuk untuk coba lagi', lock: 'Ketuk untuk isi passcode' };
+  const COLOR = { off: '#94A3B8', lock: '#FF6B9D' };
+  const btn = document.getElementById('syncBtn');
+  const dot = document.getElementById('syncDot');
+  const status = k => {
+    if (btn) { btn.innerHTML = ICON[k]; btn.title = TIP[k]; btn.setAttribute('aria-label', TIP[k]);
+      btn.firstChild.style.animation = k === 'busy' ? 'pulseStar 1s ease-in-out infinite' : ''; }
+    if (dot) { dot.style.display = COLOR[k] ? 'block' : 'none'; if (COLOR[k]) dot.style.background = COLOR[k]; }
+  };
+  const pill = btn || document.createElement('button');
 
   const headers = () => ({ 'Content-Type': 'application/json', 'x-passcode': pass });
 
@@ -35,11 +47,11 @@
 
   async function sync() {
     if (busy || !window.ASAH) return;
-    if (!pass && !(await askPass())) return status('🔒 Isi passcode');
-    busy = true; status('⏳ Sinkron…');
+    if (!pass && !(await askPass())) return status('lock');
+    busy = true; status('busy');
     try {
       const r = await fetch(API, { headers: headers() });
-      if (r.status === 401) { pass = ''; localStorage.removeItem(PASS_KEY); busy = false; return status('🔒 Passcode salah'); }
+      if (r.status === 401) { pass = ''; localStorage.removeItem(PASS_KEY); busy = false; return status('lock'); }
       if (!r.ok) throw new Error(r.status);
       const remote = await r.json();
       const local = window.ASAH.get();
@@ -54,16 +66,16 @@
         if (p.status === 409) { dirty = true; }                   // keduluan perangkat lain → tarik ulang
         else if (!p.ok) throw new Error(p.status);
       }
-      status('☁️ Tersinkron');
+      status('ok');
     } catch (e) {
-      status('⚠️ Offline');
+      status('off');
       dirty = true;
     }
     busy = false;
     if (dirty) { dirty = false; setTimeout(sync, 3000); }
   }
 
-  pill.onclick = () => { if (!pass) askPass().then(sync); else sync(); };
+  if (btn) btn.onclick = () => { if (!pass) askPass().then(sync); else sync(); };
 
   // Setiap perubahan lokal → kirim setelah jeda singkat
   addEventListener('asah:changed', () => { clearTimeout(timer); timer = setTimeout(sync, 1500); });
