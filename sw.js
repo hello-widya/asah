@@ -1,8 +1,8 @@
-const CACHE = 'asah-v4'; // naikkan angkanya (v2, v3…) kalau mau paksa refresh cache
-const SHELL = ['./', 'index.html', 'sync.js', 'manage.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHE = 'asah-v6';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
@@ -15,7 +15,7 @@ self.addEventListener('fetch', e => {
   if (url.pathname.startsWith('/api/')) return;                       // sinkron: selalu langsung ke jaringan
   if (url.hostname === 'generativelanguage.googleapis.com') return;   // Gemini: jangan di-cache
 
-  // Halaman & file sendiri: jaringan dulu (supaya update langsung terlihat), cache kalau offline
+  // File sendiri: jaringan dulu (update langsung terlihat), cache kalau offline
   if (url.origin === location.origin) {
     e.respondWith(fetch(req).then(r => {
       const copy = r.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return r;
