@@ -482,8 +482,8 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
 
 
       <div class="flex gap-2 mb-5">
-        <button id="themeBtn" type="button" aria-label="Mode terang/gelap" title="Mode terang/gelap" class="flex-1 h-11 rounded-2xl bg-slate-50 border border-purple-100 text-slate-600 flex items-center justify-center active:scale-95 transition"></button>
-        <button id="syncBtn" type="button" aria-label="Sinkron" title="Sinkron" class="flex-1 h-11 rounded-2xl bg-slate-50 border border-purple-100 text-slate-600 flex items-center justify-center active:scale-95 transition"></button>
+        <button id="themeBtn" type="button" aria-label="Light / dark mode" title="Light / dark mode" class="flex-1 h-11 rounded-2xl bg-slate-50 border border-purple-100 text-slate-600 flex items-center justify-center active:scale-95 transition"></button>
+        <button id="syncBtn" type="button" aria-label="Sync" title="Sync" class="flex-1 h-11 rounded-2xl bg-slate-50 border border-purple-100 text-slate-600 flex items-center justify-center active:scale-95 transition"></button>
       </div>
       <p class="text-[11px] uppercase tracking-wider font-extrabold text-slate-400 mb-2 px-2">Explore Pages</p>
       <div class="space-y-1.5">
@@ -1187,7 +1187,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
       <div class="soft-card p-3.5 mb-4">
         <h4 id="stickerAlbumTitle" class="font-display font-bold text-sm text-slate-800">🎀 Malika's Sticker Album</h4>
         <div id="stickerShelf" class="flex flex-wrap gap-1.5 mt-2"></div>
-        <p class="text-[11px] text-slate-400 font-bold mt-3 mb-1.5">Jawab benar semua = 1 stiker. Kumpulkan lalu tukar jadi ⭐</p>
+        <p class="text-[11px] text-slate-400 font-bold mt-3 mb-1.5">Get every answer right = 1 sticker. Collect them, then swap for ⭐</p>
         <div id="stickerExchange" class="space-y-2"></div>
       </div>
       <div class="bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-500 rounded-[26px] p-5 text-white shadow-lg shadow-indigo-200/60 mb-4 flex items-center justify-between relative overflow-hidden">
@@ -2100,13 +2100,14 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
     const done = o => Object.keys(o || {}).filter(x => o[x]);
     const block = (title, rows) => rows.length ? `<details class="bg-white/80 rounded-xl p-2.5 mt-1.5"><summary class="text-xs font-extrabold text-purple-700 cursor-pointer">${title} (${rows.length})</summary><div class="mt-1.5 space-y-1">${rows.join('')}</div></details>` : '';
     const line = t => `<p class="text-[11px] font-bold text-slate-600 break-words">• ${esc(t)}</p>`;
+    const shortDay = x => niceDay(x, { month: 'short', day: 'numeric' });
     const quizzes = (db.quizHistory || []).filter(q => q.date === k);
     const html = block('🌈 Missions', done(d.missions).map(line))
       + block('🥄 Brave Bites', done(d.bites).map(line))
       + block('💗 Kindness', done(d.kind).map(line))
       + block('🎮 Quizzes', quizzes.map(quizCard))
-      + block('📚 School: deadline on this day', (db.school || []).filter(a => a.due === k).map(a => line(`${a.program} #${a.no} ${a.name}${a.done ? ' (done)' : ''}`)))
-      + block('✅ School: finished on this day', (db.school || []).filter(a => a.doneDate === k).map(a => line(`${a.program} #${a.no} ${a.name}`)))
+      + block('📚 School: deadline on this day', (db.school || []).filter(a => a.due === k).map(a => line(`${a.program} #${a.no} ${a.name}${a.done ? (a.doneDate && a.doneDate !== k ? ` (done on ${shortDay(a.doneDate)})` : ' (done)') : ''}`)))
+      + block('✅ School: finished on this day', (db.school || []).filter(a => a.doneDate === k && a.due !== k).map(a => line(`${a.program} #${a.no} ${a.name}${a.due ? ` (deadline ${shortDay(a.due)})` : ''}`)))
       + block('💌 Diary', db.diaries.filter(x => x.date === k).map(x => line([x.title, x.text].filter(Boolean).join(': '))))
       + block('💡 Discoveries', db.insights.filter(x => x.date === k).map(x => line([x.title, x.text].filter(Boolean).join(': '))))
       + block('📜 Activity log', (db.activityLog || []).filter(x => x.date === k).map(x => line(`${x.time || ''} ${x.text}`)));
@@ -3019,7 +3020,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
     const tiers = [...new Set([5, 8, 10, ...Object.keys(pool).filter(k => pool[k] > 0).map(Number)])].sort((a, b) => a - b);
     $('stickerExchange').innerHTML = tiers.map(t => {
       const n = pool[t] || 0, nd = stickersNeeded(t), ok = n >= nd;
-      return `<div class="flex items-center gap-2.5"><span class="text-[11px] font-extrabold text-slate-500 w-14 shrink-0">${t} soal</span><div class="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-pink-400 rounded-full" style="width:${Math.min(100, n / nd * 100)}%"></div></div><span class="text-[11px] font-extrabold text-slate-500 w-10 text-right">${n}/${nd}</span><button data-swap="${t}" ${ok ? '' : 'disabled'} class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${ok ? 'bg-gradient-to-r from-amber-400 to-orange-400 text-white active:scale-95' : 'bg-slate-100 text-slate-400'}">Tukar ⭐</button></div>`;
+      return `<div class="flex items-center gap-2.5"><span class="text-[11px] font-extrabold text-slate-500 w-20 shrink-0">${t} questions</span><div class="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-pink-400 rounded-full" style="width:${Math.min(100, n / nd * 100)}%"></div></div><span class="text-[11px] font-extrabold text-slate-500 w-10 text-right">${n}/${nd}</span><button data-swap="${t}" ${ok ? '' : 'disabled'} class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${ok ? 'bg-gradient-to-r from-amber-400 to-orange-400 text-white active:scale-95' : 'bg-slate-100 text-slate-400'}">Swap ⭐</button></div>`;
     }).join('');
     $('stickerExchange').onclick = e => { const b = e.target.closest('[data-swap]'); if (b && !b.disabled) swapStickers(+b.dataset.swap); };
   }
@@ -3031,9 +3032,9 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
     db.stickerPool[t] -= nd;
     const d = today();
     d.bonus = (d.bonus || 0) + 1;
-    logActivity('🎀', `Tukar ${nd} stiker (kuis ${t} soal)`, '+1 ⭐');
+    logActivity('🎀', `Swapped ${nd} stickers (${t}-question quiz)`, '+1 ⭐');
     save(); renderAll(); playTone('fanfare'); burstConfetti(40);
-    showToast('⭐ +1 Bintang dari stiker!');
+    showToast('⭐ +1 Star from stickers!');
   }
   function giveSticker(t) {
     db.stickers = db.stickers || {};
@@ -3349,14 +3350,14 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
     renderAll();
     if (perfect) {
       playTone('fanfare'); burstConfetti(65);
-      showToast('🎀 Stiker baru!');
-      $('resultStarBanner').textContent = `🎀 Stiker baru: ${sticker}. Tukar jadi ⭐ di Progress!`;
+      showToast('🎀 New sticker!');
+      $('resultStarBanner').textContent = `🎀 New sticker: ${sticker}. Swap stickers for ⭐ in Progress!`;
     } else if (passed) {
       playTone('star'); burstConfetti(30);
-      $('resultStarBanner').textContent = '👏 Lulus! Jawab benar semua untuk dapat 🎀 stiker.';
+      $('resultStarBanner').textContent = '👏 Passed! Get every answer right to earn a 🎀 sticker.';
     } else {
       playTone('pop');
-      $('resultStarBanner').textContent = '🎯 Jawab benar semua untuk dapat 🎀 stiker. Ayo coba lagi!';
+      $('resultStarBanner').textContent = '🎯 Get every answer right to earn a 🎀 sticker. Try again!';
     }
   }
 
@@ -3487,7 +3488,7 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
 (() => {
   const A = window.ASAH; if (!A) return;
   const $ = id => document.getElementById(id), db = () => A.get(), esc = A.esc;
-  const DAYS = ['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
+  const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
   const dow = d => (d || new Date()).getDay() || 7;
   const INP = 'w-full bg-slate-50 border border-purple-100 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-slate-700 focus:outline-none focus:border-indigo-400';
   const BTN = 'w-full py-2.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-extrabold text-sm shadow-sm active:scale-95 transition';
@@ -3515,7 +3516,7 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
   let until = 0;
   function guard(cb) {
     if (!db().pinHash || Date.now() < until) return cb();
-    const o = sheet(`<h3 class="${H3}">🔒 PIN orang tua</h3><input id="pinIn" type="password" inputmode="numeric" maxlength="4" class="${INP} text-center text-xl tracking-widest mb-2" autofocus><p id="pinErr" class="text-xs text-rose-500 font-bold mb-2 hidden">PIN salah</p><button id="pinOk" class="${BTN}">Buka</button>`);
+    const o = sheet(`<h3 class="${H3}">🔒 Parent PIN</h3><input id="pinIn" type="password" inputmode="numeric" maxlength="4" class="${INP} text-center text-xl tracking-widest mb-2" autofocus><p id="pinErr" class="text-xs text-rose-500 font-bold mb-2 hidden">Wrong PIN</p><button id="pinOk" class="${BTN}">Unlock</button>`);
     const go = async () => { if (await hash($('pinIn').value) === db().pinHash) { until = Date.now() + 3e5; o.remove(); cb(); } else $('pinErr').classList.remove('hidden'); };
     $('pinOk').onclick = go; $('pinIn').onkeydown = e => e.key === 'Enter' && go();
   }
@@ -3526,7 +3527,7 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
   const byStart = (a, b) => (a.start || '').localeCompare(b.start || '');
   const dkey = d => (d || new Date()).toLocaleDateString('en-CA');
   const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
-  const fmt = k => new Date(k + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' });
+  const fmt = k => new Date(k + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' });
   const holidays = () => (db().holidays ??= []);
   const holidayOn = k => holidays().find(h => h.from <= k && k <= h.to);
   const itemsOn = d => db().schedules.filter(e => !e.date && (e.days || []).includes(d)).sort(byStart);   // rutin mingguan
@@ -3545,48 +3546,48 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
     const m = $('schedMount'); if (!m) return;
     const cell = e => `<button data-ed="${e.id}" class="w-full text-left rounded-2xl bg-indigo-50 border border-indigo-100 px-3 py-2 active:scale-95 transition"><span class="block text-[11px] font-extrabold text-indigo-600">${esc(e.start || '')}${e.end ? '–' + esc(e.end) : ''}</span><span class="block text-sm font-bold text-slate-800">${esc(e.name)}</span>${e.note ? `<span class="block text-[11px] text-slate-400 font-bold">${esc(e.note)}</span>` : ''}</button>`;
     const tabs = DAYS.map((n, i) => `<button data-day="${i+1}" class="flex-1 py-2 rounded-xl text-xs font-extrabold ${sel === i+1 ? ON.join(' ') : 'bg-white text-slate-500 border border-purple-100'}">${n}</button>`).join('');
-    const one = itemsOn(sel).map(cell).join('') || '<p class="text-center text-xs text-slate-400 font-bold py-6">Belum ada kegiatan di hari ini.</p>';
+    const one = itemsOn(sel).map(cell).join('') || '<p class="text-center text-xs text-slate-400 font-bold py-6">No activities on this day yet.</p>';
     const grid = DAYS.map((n, i) => `<div class="min-w-0"><div class="text-center text-xs font-extrabold py-1.5 rounded-xl mb-2 ${dow() === i+1 ? ON.join(' ') : OFF.join(' ')}">${n}</div><div class="space-y-1.5">${itemsOn(i+1).map(cell).join('')}</div></div>`).join('');
     const t = dkey(), now = holidayOn(t);
     const evs = db().schedules.filter(e => e.date && e.date >= t).sort((a, b) => (a.date + (a.start || '')).localeCompare(b.date + (b.start || '')));
     const hls = holidays().filter(h => h.to >= t).sort((a, b) => a.from.localeCompare(b.from));
     const evCard = e => `<button data-ev="${e.id}" class="w-full text-left rounded-2xl bg-amber-50 border border-amber-200 px-3 py-2 active:scale-95 transition"><span class="block text-[11px] font-extrabold text-amber-600">${fmt(e.date)}${e.start ? ' • ' + esc(e.start) + (e.end ? '–' + esc(e.end) : '') : ''}</span><span class="block text-sm font-bold text-slate-800">${evTag(e)}</span>${e.note ? `<span class="block text-[11px] text-slate-400 font-bold">${esc(e.note)}</span>` : ''}</button>`;
     const hlCard = h => `<button data-hl="${h.id}" class="w-full text-left rounded-2xl bg-emerald-50 border border-emerald-200 px-3 py-2 active:scale-95 transition"><span class="block text-sm font-bold text-slate-800">🏖️ ${esc(h.name)}</span><span class="block text-[11px] font-extrabold text-emerald-700">${fmt(h.from)}${h.to !== h.from ? ' – ' + fmt(h.to) : ''}</span></button>`;
-    const extra = (now ? `<div class="rounded-2xl bg-emerald-50 border border-emerald-200 px-3 py-2 mt-4 text-xs font-extrabold text-emerald-700">🏖️ Sedang libur: ${esc(now.name)} (sampai ${fmt(now.to)}). Jadwal rutin dijeda.</div>` : '')
-      + (hls.length ? `<p class="text-xs font-extrabold text-slate-500 mt-4 mb-2">🏖️ Masa libur</p><div class="space-y-2">${hls.map(hlCard).join('')}</div>` : '')
-      + (evs.length ? `<p class="text-xs font-extrabold text-slate-500 mt-4 mb-2">📌 Acara & agenda</p><div class="space-y-2">${evs.map(evCard).join('')}</div>` : '');
-    m.innerHTML = `<div class="flex items-center justify-between mb-3"><p class="text-xs font-extrabold text-slate-500">Rutin mingguan <span class="font-bold text-slate-400">(dijeda saat libur)</span></p><button data-add aria-label="Tambah" class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white text-2xl leading-none font-bold shadow-md">+</button></div><div class="sm:hidden"><div class="flex gap-1 mb-3">${tabs}</div><div class="space-y-2">${one}</div></div><div class="hidden sm:grid grid-cols-7 gap-1.5">${grid}</div>${extra}`;
+    const extra = (now ? `<div class="rounded-2xl bg-emerald-50 border border-emerald-200 px-3 py-2 mt-4 text-xs font-extrabold text-emerald-700">🏖️ On break: ${esc(now.name)} (until ${fmt(now.to)}). Weekly routine is paused.</div>` : '')
+      + (hls.length ? `<p class="text-xs font-extrabold text-slate-500 mt-4 mb-2">🏖️ Holidays</p><div class="space-y-2">${hls.map(hlCard).join('')}</div>` : '')
+      + (evs.length ? `<p class="text-xs font-extrabold text-slate-500 mt-4 mb-2">📌 Events & agenda</p><div class="space-y-2">${evs.map(evCard).join('')}</div>` : '');
+    m.innerHTML = `<div class="flex items-center justify-between mb-3"><p class="text-xs font-extrabold text-slate-500">Weekly routine <span class="font-bold text-slate-400">(paused during holidays)</span></p><button data-add aria-label="Add" class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white text-2xl leading-none font-bold shadow-md">+</button></div><div class="sm:hidden"><div class="flex gap-1 mb-3">${tabs}</div><div class="space-y-2">${one}</div></div><div class="hidden sm:grid grid-cols-7 gap-1.5">${grid}</div>${extra}`;
   }
   function editSched(id) {
     guard(() => {
       const ex = db().schedules.find(x => x.id === id);
       const e = ex || { name: '', start: '', end: '', days: [sel], note: '' }, days = e.days.slice();
-      const o = sheet(`<h3 class="${H3}">${ex ? 'Ubah kegiatan' : 'Kegiatan baru'}</h3><input id="sNm" class="${INP} mb-2.5" placeholder="Nama kegiatan / mapel" value="${esc(e.name)}"><div class="flex gap-2 mb-2.5"><label class="flex-1 text-[11px] font-extrabold text-slate-500">Mulai<input id="sSt" type="time" class="${INP}" value="${e.start || ''}"></label><label class="flex-1 text-[11px] font-extrabold text-slate-500">Selesai<input id="sEn" type="time" class="${INP}" value="${e.end || ''}"></label></div><p class="text-[11px] font-extrabold text-slate-500 mb-1.5">Hari</p><div id="sDays" class="flex gap-1 mb-2.5">${chips(0, days)}</div><input id="sNote" class="${INP} mb-4" placeholder="Catatan (mis. bawa baju olahraga)" value="${esc(e.note || '')}"><div class="space-y-2"><button id="sSave" class="${BTN}">Simpan</button>${ex ? `<button id="sDel" class="${DANGER}">Hapus kegiatan</button>` : ''}<button id="sNo" class="${BTN2}">Batal</button></div>`);
+      const o = sheet(`<h3 class="${H3}">${ex ? 'Edit activity' : 'New activity'}</h3><input id="sNm" class="${INP} mb-2.5" placeholder="Activity or subject name" value="${esc(e.name)}"><div class="flex gap-2 mb-2.5"><label class="flex-1 text-[11px] font-extrabold text-slate-500">Start<input id="sSt" type="time" class="${INP}" value="${e.start || ''}"></label><label class="flex-1 text-[11px] font-extrabold text-slate-500">End<input id="sEn" type="time" class="${INP}" value="${e.end || ''}"></label></div><p class="text-[11px] font-extrabold text-slate-500 mb-1.5">Days</p><div id="sDays" class="flex gap-1 mb-2.5">${chips(0, days)}</div><input id="sNote" class="${INP} mb-4" placeholder="Note (e.g. bring PE clothes)" value="${esc(e.note || '')}"><div class="space-y-2"><button id="sSave" class="${BTN}">Save</button>${ex ? `<button id="sDel" class="${DANGER}">Delete activity</button>` : ''}<button id="sNo" class="${BTN2}">Cancel</button></div>`);
       bindChips($('sDays'), days);
       $('sNo').onclick = () => o.remove();
       $('sSave').onclick = () => {
         const name = $('sNm').value.trim();
-        if (!name || !days.length) return A.toast('Isi nama dan pilih hari');
+        if (!name || !days.length) return A.toast('Enter a name and pick at least one day');
         const v = { name, start: $('sSt').value, end: $('sEn').value, days: days.slice().sort(), note: $('sNote').value.trim() };
         v.time = v.start || '00:00';
         ex ? Object.assign(ex, v) : db().schedules.push({ id: 's' + Date.now().toString(36), ...v });
-        A.save(); A.renderAll(); o.remove(); A.toast('✅ Jadwal tersimpan');
+        A.save(); A.renderAll(); o.remove(); A.toast('✅ Schedule saved');
       };
       if (ex) $('sDel').onclick = () => {
-        const c = sheet(`<h3 class="${H3}">Hapus “${esc(e.name)}”?</h3><p class="text-xs text-slate-400 font-bold mb-4">Kegiatan ini hilang dari semua hari.</p><div class="space-y-2"><button id="dYes" class="${DANGER}">Ya, hapus</button><button id="dNo" class="${BTN2}">Batal</button></div>`);
+        const c = sheet(`<h3 class="${H3}">Delete “${esc(e.name)}”?</h3><p class="text-xs text-slate-400 font-bold mb-4">This activity will be removed from all days.</p><div class="space-y-2"><button id="dYes" class="${DANGER}">Yes, delete</button><button id="dNo" class="${BTN2}">Cancel</button></div>`);
         $('dNo').onclick = () => c.remove();
         $('dYes').onclick = () => { db().schedules.splice(db().schedules.indexOf(ex), 1); A.save(); A.renderAll(); c.remove(); o.remove(); };
       };
     });
   }
   function askDel(title, onYes) {
-    const c = sheet(`<h3 class="${H3}">${title}</h3><p class="text-xs text-slate-400 font-bold mb-4">Tindakan ini tidak bisa dibatalkan.</p><div class="space-y-2"><button id="dYes2" class="${DANGER}">Ya, hapus</button><button id="dNo2" class="${BTN2}">Batal</button></div>`);
+    const c = sheet(`<h3 class="${H3}">${title}</h3><p class="text-xs text-slate-400 font-bold mb-4">This can’t be undone.</p><div class="space-y-2"><button id="dYes2" class="${DANGER}">Yes, delete</button><button id="dNo2" class="${BTN2}">Cancel</button></div>`);
     $('dNo2').onclick = () => c.remove();
     $('dYes2').onclick = () => { c.remove(); onYes(); };
   }
   function addChooser() {
     guard(() => {
-      const o = sheet(`<h3 class="${H3}">Tambah apa?</h3><div class="space-y-2"><button id="cW" class="${BTN2}">🔁 Kegiatan rutin mingguan</button><button id="cE" class="${BTN2}">📌 Acara sekali (tanggal tertentu)</button><button id="cH" class="${BTN2}">🏖️ Masa libur</button><button id="cX" class="${BTN2}">Batal</button></div>`);
+      const o = sheet(`<h3 class="${H3}">Add what?</h3><div class="space-y-2"><button id="cW" class="${BTN2}">🔁 Weekly routine activity</button><button id="cE" class="${BTN2}">📌 One-time event (specific date)</button><button id="cH" class="${BTN2}">🏖️ Holiday / break</button><button id="cX" class="${BTN2}">Cancel</button></div>`);
       $('cX').onclick = () => o.remove();
       $('cW').onclick = () => { o.remove(); editSched(); };
       $('cE').onclick = () => { o.remove(); editEvent(); };
@@ -3597,32 +3598,32 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
     guard(() => {
       const ex = db().schedules.find(x => x.id === id && x.date);
       const e = ex || { name: '', date: dkey(), start: '', end: '', note: '', parent: false };
-      const o = sheet(`<h3 class="${H3}">${ex ? 'Ubah acara' : 'Acara baru'}</h3><input id="eNm" class="${INP} mb-2.5" placeholder="Nama acara (mis. Kajian orang tua murid)" value="${esc(e.name)}"><label class="block text-[11px] font-extrabold text-slate-500 mb-2.5">Tanggal<input id="eDt" type="date" class="${INP}" value="${e.date}"></label><div class="flex gap-2 mb-2.5"><label class="flex-1 text-[11px] font-extrabold text-slate-500">Mulai<input id="eSt" type="time" class="${INP}" value="${e.start || ''}"></label><label class="flex-1 text-[11px] font-extrabold text-slate-500">Selesai<input id="eEn" type="time" class="${INP}" value="${e.end || ''}"></label></div><input id="eNote" class="${INP} mb-2.5" placeholder="Catatan (mis. bawa undangan)" value="${esc(e.note || '')}"><label class="flex items-center gap-2 text-sm font-bold text-slate-600 mb-4"><input id="ePar" type="checkbox" ${e.parent ? 'checked' : ''}> 👨‍👩‍👧 Untuk orang tua</label><div class="space-y-2"><button id="eSave" class="${BTN}">Simpan</button>${ex ? `<button id="eDel" class="${DANGER}">Hapus acara</button>` : ''}<button id="eNo" class="${BTN2}">Batal</button></div>`);
+      const o = sheet(`<h3 class="${H3}">${ex ? 'Edit event' : 'New event'}</h3><input id="eNm" class="${INP} mb-2.5" placeholder="Event name (e.g. Parent-teacher meeting)" value="${esc(e.name)}"><label class="block text-[11px] font-extrabold text-slate-500 mb-2.5">Date<input id="eDt" type="date" class="${INP}" value="${e.date}"></label><div class="flex gap-2 mb-2.5"><label class="flex-1 text-[11px] font-extrabold text-slate-500">Start<input id="eSt" type="time" class="${INP}" value="${e.start || ''}"></label><label class="flex-1 text-[11px] font-extrabold text-slate-500">End<input id="eEn" type="time" class="${INP}" value="${e.end || ''}"></label></div><input id="eNote" class="${INP} mb-2.5" placeholder="Note (e.g. bring the invitation)" value="${esc(e.note || '')}"><label class="flex items-center gap-2 text-sm font-bold text-slate-600 mb-4"><input id="ePar" type="checkbox" ${e.parent ? 'checked' : ''}> 👨‍👩‍👧 For parents</label><div class="space-y-2"><button id="eSave" class="${BTN}">Save</button>${ex ? `<button id="eDel" class="${DANGER}">Delete event</button>` : ''}<button id="eNo" class="${BTN2}">Cancel</button></div>`);
       $('eNo').onclick = () => o.remove();
       $('eSave').onclick = () => {
         const name = $('eNm').value.trim(), date = $('eDt').value;
-        if (!name || !date) return A.toast('Isi nama dan tanggal');
+        if (!name || !date) return A.toast('Enter a name and date');
         const v = { name, date, start: $('eSt').value, end: $('eEn').value, note: $('eNote').value.trim(), parent: $('ePar').checked, days: [] };
         v.time = v.start || '00:00';
         ex ? Object.assign(ex, v) : db().schedules.push({ id: 'e' + Date.now().toString(36), ...v });
-        A.save(); A.renderAll(); o.remove(); A.toast('✅ Acara tersimpan');
+        A.save(); A.renderAll(); o.remove(); A.toast('✅ Event saved');
       };
-      if (ex) $('eDel').onclick = () => askDel(`Hapus “${esc(e.name)}”?`, () => { db().schedules.splice(db().schedules.indexOf(ex), 1); A.save(); A.renderAll(); o.remove(); });
+      if (ex) $('eDel').onclick = () => askDel(`Delete “${esc(e.name)}”?`, () => { db().schedules.splice(db().schedules.indexOf(ex), 1); A.save(); A.renderAll(); o.remove(); });
     });
   }
   function editHoliday(id) {
     guard(() => {
       const ex = holidays().find(x => x.id === id);
       const h = ex || { name: '', from: dkey(), to: dkey() };
-      const o = sheet(`<h3 class="${H3}">${ex ? 'Ubah masa libur' : 'Masa libur baru'}</h3><input id="hNm" class="${INP} mb-2.5" placeholder="Nama (mis. Libur semester)" value="${esc(h.name)}"><div class="flex gap-2 mb-2"><label class="flex-1 text-[11px] font-extrabold text-slate-500">Dari<input id="hFr" type="date" class="${INP}" value="${h.from}"></label><label class="flex-1 text-[11px] font-extrabold text-slate-500">Sampai<input id="hTo" type="date" class="${INP}" value="${h.to}"></label></div><p class="text-[11px] text-slate-400 font-bold mb-4">Selama masa libur, semua jadwal rutin mingguan dijeda. Acara sekali tetap tampil. Libur satu hari: isi tanggal yang sama.</p><div class="space-y-2"><button id="hSave" class="${BTN}">Simpan</button>${ex ? `<button id="hDel" class="${DANGER}">Hapus masa libur</button>` : ''}<button id="hNo" class="${BTN2}">Batal</button></div>`);
+      const o = sheet(`<h3 class="${H3}">${ex ? 'Edit holiday' : 'New holiday'}</h3><input id="hNm" class="${INP} mb-2.5" placeholder="Name (e.g. Semester break)" value="${esc(h.name)}"><div class="flex gap-2 mb-2"><label class="flex-1 text-[11px] font-extrabold text-slate-500">From<input id="hFr" type="date" class="${INP}" value="${h.from}"></label><label class="flex-1 text-[11px] font-extrabold text-slate-500">To<input id="hTo" type="date" class="${INP}" value="${h.to}"></label></div><p class="text-[11px] text-slate-400 font-bold mb-4">During a holiday, all weekly routine activities are paused. One-time events still show. For a single day, use the same date in both fields.</p><div class="space-y-2"><button id="hSave" class="${BTN}">Save</button>${ex ? `<button id="hDel" class="${DANGER}">Delete holiday</button>` : ''}<button id="hNo" class="${BTN2}">Cancel</button></div>`);
       $('hNo').onclick = () => o.remove();
       $('hSave').onclick = () => {
-        const name = $('hNm').value.trim() || 'Libur', from = $('hFr').value, to = $('hTo').value;
-        if (!from || !to || to < from) return A.toast('Cek tanggalnya ya');
+        const name = $('hNm').value.trim() || 'Holiday', from = $('hFr').value, to = $('hTo').value;
+        if (!from || !to || to < from) return A.toast('Please check the dates');
         ex ? Object.assign(ex, { name, from, to }) : holidays().push({ id: 'h' + Date.now().toString(36), name, from, to });
-        A.save(); A.renderAll(); o.remove(); A.toast('🏖️ Masa libur tersimpan');
+        A.save(); A.renderAll(); o.remove(); A.toast('🏖️ Holiday saved');
       };
-      if (ex) $('hDel').onclick = () => askDel(`Hapus “${esc(h.name)}”?`, () => { holidays().splice(holidays().indexOf(ex), 1); A.save(); A.renderAll(); o.remove(); });
+      if (ex) $('hDel').onclick = () => askDel(`Delete “${esc(h.name)}”?`, () => { holidays().splice(holidays().indexOf(ex), 1); A.save(); A.renderAll(); o.remove(); });
     });
   }
   function renderHome() {
@@ -3633,16 +3634,16 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
     const hol = holidayOn(k), list = agenda(k);
     const cur = e => { const s = toMin(e.start), en = toMin(e.end) ?? (s == null ? null : s + 60); return s != null && nm >= s && nm < en; };
     const nxt = list.find(e => { const s = toMin(e.start); return s != null && s > nm && !cur(e); });
-    const row = e => `<div class="flex items-center gap-2.5 rounded-2xl px-3 py-2 ${cur(e) ? 'bg-indigo-50 border border-indigo-200' : ''}"><span class="text-[11px] font-extrabold text-indigo-600 w-11 shrink-0">${esc(e.start || '')}</span><span class="flex-1 min-w-0 truncate text-sm font-bold text-slate-700">${e.date ? '📌 ' : ''}${evTag(e)}</span>${cur(e) ? '<span class="text-[10px] font-extrabold text-indigo-600">Sekarang</span>' : e === nxt ? '<span class="text-[10px] font-extrabold text-amber-600">Berikutnya</span>' : ''}</div>`;
+    const row = e => `<div class="flex items-center gap-2.5 rounded-2xl px-3 py-2 ${cur(e) ? 'bg-indigo-50 border border-indigo-200' : ''}"><span class="text-[11px] font-extrabold text-indigo-600 w-11 shrink-0">${esc(e.start || '')}</span><span class="flex-1 min-w-0 truncate text-sm font-bold text-slate-700">${e.date ? '📌 ' : ''}${evTag(e)}</span>${cur(e) ? '<span class="text-[10px] font-extrabold text-indigo-600">Now</span>' : e === nxt ? '<span class="text-[10px] font-extrabold text-amber-600">Next</span>' : ''}</div>`;
     const tmr = agenda(tk).filter(e => e.note || e.date);
-    const prep = now.getHours() >= 15 && tmr.length ? `<div class="mt-2 pt-2 border-t border-slate-100"><p class="text-xs font-extrabold text-slate-500 mb-1">🎒 Siapkan untuk besok</p>${tmr.map(e => `<p class="text-xs font-bold text-slate-600 px-1">${evTag(e)}${e.note ? ': ' + esc(e.note) : ''}</p>`).join('')}</div>` : '';
+    const prep = now.getHours() >= 15 && tmr.length ? `<div class="mt-2 pt-2 border-t border-slate-100"><p class="text-xs font-extrabold text-slate-500 mb-1">🎒 Get ready for tomorrow</p>${tmr.map(e => `<p class="text-xs font-bold text-slate-600 px-1">${evTag(e)}${e.note ? ': ' + esc(e.note) : ''}</p>`).join('')}</div>` : '';
     const soon = db().schedules.filter(e => e.date && e.date > tk && e.date <= dkey(addDays(now, 7))).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3);
     const nextHol = hol ? null : holidays().filter(x => x.from > k && x.from <= dkey(addDays(now, 14))).sort((a, b) => a.from.localeCompare(b.from))[0];
-    const up = soon.length || nextHol ? `<div class="mt-2 pt-2 border-t border-slate-100"><p class="text-xs font-extrabold text-slate-500 mb-1">📅 Akan datang</p>${nextHol ? `<p class="text-xs font-bold text-slate-600 px-1">🏖️ ${esc(nextHol.name)}: ${fmt(nextHol.from)}</p>` : ''}${soon.map(e => `<p class="text-xs font-bold text-slate-600 px-1">${fmt(e.date)}: ${evTag(e)}</p>`).join('')}</div>` : '';
-    const banner = hol ? `<div class="rounded-2xl bg-emerald-50 border border-emerald-200 px-3 py-2 mb-1.5 text-xs font-extrabold text-emerald-700">🏖️ Libur: ${esc(hol.name)} • sampai ${fmt(hol.to)}</div>` : '';
-    const body = list.length ? list.map(row).join('') : (hol ? '' : '<p class="text-xs text-slate-400 font-bold px-1 py-2">Tidak ada jadwal hari ini 🎉</p>');
+    const up = soon.length || nextHol ? `<div class="mt-2 pt-2 border-t border-slate-100"><p class="text-xs font-extrabold text-slate-500 mb-1">📅 Coming up</p>${nextHol ? `<p class="text-xs font-bold text-slate-600 px-1">🏖️ ${esc(nextHol.name)}: ${fmt(nextHol.from)}</p>` : ''}${soon.map(e => `<p class="text-xs font-bold text-slate-600 px-1">${fmt(e.date)}: ${evTag(e)}</p>`).join('')}</div>` : '';
+    const banner = hol ? `<div class="rounded-2xl bg-emerald-50 border border-emerald-200 px-3 py-2 mb-1.5 text-xs font-extrabold text-emerald-700">🏖️ Break: ${esc(hol.name)} • until ${fmt(hol.to)}</div>` : '';
+    const body = list.length ? list.map(row).join('') : (hol ? '' : '<p class="text-xs text-slate-400 font-bold px-1 py-2">Nothing scheduled today 🎉</p>');
     const any = db().schedules.length || holidays().length;
-    m.innerHTML = any ? `<div class="soft-card p-3.5"><div class="flex items-center justify-between mb-1.5"><p class="text-xs font-extrabold text-slate-500">⏰ Jadwal hari ini</p><button id="hsGo" class="text-[11px] font-extrabold text-purple-600">Lihat</button></div>${banner}${body}${prep}${up}</div>` : '';
+    m.innerHTML = any ? `<div class="soft-card p-3.5"><div class="flex items-center justify-between mb-1.5"><p class="text-xs font-extrabold text-slate-500">⏰ Today’s schedule</p><button id="hsGo" class="text-[11px] font-extrabold text-purple-600">View</button></div>${banner}${body}${prep}${up}</div>` : '';
     if ($('hsGo')) $('hsGo').onclick = () => A.go('schedule');
   }
 
@@ -3659,7 +3660,7 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
   function mgMissions() {
     guard(() => {
       const c = cfg(), all = allMissions();
-      const o = sheet(`<h3 class="${H3}">Atur misi harian</h3><div class="space-y-1.5 mb-3">${all.map((m, i) => { const hid = c.hidden.includes(m.name); return `<div class="flex items-center gap-2 rounded-2xl bg-slate-50 border border-purple-100 px-3 py-2 ${hid ? 'opacity-50' : ''}"><span class="text-xl">${m.icon}</span><span class="flex-1 min-w-0 truncate text-sm font-bold text-slate-700">${esc(m.name)}${m.days?.length ? ` <span class="text-[10px] text-slate-400">${m.days.map(d => DAYS[d-1]).join(' ')}</span>` : ''}</span><button data-e="${i}" aria-label="Ubah" class="w-8 h-8 rounded-full bg-white border border-purple-100">✎</button><button data-h="${i}" aria-label="${hid ? 'Tampilkan' : 'Sembunyikan'}" class="w-8 h-8 rounded-full bg-white border border-purple-100">${hid ? '🚫' : '👁'}</button></div>`; }).join('')}</div><div class="space-y-2"><button id="mAdd" class="${BTN}">+ Misi baru</button><button id="mX" class="${BTN2}">Tutup</button></div>`);
+      const o = sheet(`<h3 class="${H3}">Manage daily missions</h3><div class="space-y-1.5 mb-3">${all.map((m, i) => { const hid = c.hidden.includes(m.name); return `<div class="flex items-center gap-2 rounded-2xl bg-slate-50 border border-purple-100 px-3 py-2 ${hid ? 'opacity-50' : ''}"><span class="text-xl">${m.icon}</span><span class="flex-1 min-w-0 truncate text-sm font-bold text-slate-700">${esc(m.name)}${m.days?.length ? ` <span class="text-[10px] text-slate-400">${m.days.map(d => DAYS[d-1]).join(' ')}</span>` : ''}</span><button data-e="${i}" aria-label="Edit" class="w-8 h-8 rounded-full bg-white border border-purple-100">✎</button><button data-h="${i}" aria-label="${hid ? 'Show' : 'Hide'}" class="w-8 h-8 rounded-full bg-white border border-purple-100">${hid ? '🚫' : '👁'}</button></div>`; }).join('')}</div><div class="space-y-2"><button id="mAdd" class="${BTN}">+ New mission</button><button id="mX" class="${BTN2}">Close</button></div>`);
       $('mX').onclick = () => o.remove(); $('mAdd').onclick = () => { o.remove(); missionForm(null); };
       o.onclick = e => {
         if (e.target === o) return o.remove();
@@ -3671,14 +3672,14 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
   }
   function missionForm(m) {
     const isNew = !m, base = m?.base, days = (m?.days || []).slice(), c = cfg();
-    const o = sheet(`<h3 class="${H3}">${isNew ? 'Misi baru' : 'Ubah misi'}</h3><div class="flex gap-2 mb-2.5"><input id="mIc" class="${INP} w-16 text-center text-xl" maxlength="4" value="${m?.icon || '⭐'}"><input id="mNm" class="${INP}" placeholder="Nama misi" value="${esc(m?.name || '')}" ${base ? 'disabled' : ''}></div><input id="mSub" class="${INP} mb-2.5" placeholder="Keterangan singkat" value="${esc(m?.sub || '')}"><p class="text-[11px] font-extrabold text-slate-500 mb-1.5">Hari (kosongkan = setiap hari)</p><div id="mDays" class="flex gap-1 mb-4">${chips(0, days)}</div><div class="space-y-2"><button id="mSave" class="${BTN}">Simpan</button>${isNew || base ? '' : `<button id="mDel" class="${DANGER}">Hapus misi</button>`}<button id="mNo" class="${BTN2}">Batal</button></div>`);
+    const o = sheet(`<h3 class="${H3}">${isNew ? 'New mission' : 'Edit mission'}</h3><div class="flex gap-2 mb-2.5"><input id="mIc" class="${INP} w-16 text-center text-xl" maxlength="4" value="${m?.icon || '⭐'}"><input id="mNm" class="${INP}" placeholder="Mission name" value="${esc(m?.name || '')}" ${base ? 'disabled' : ''}></div><input id="mSub" class="${INP} mb-2.5" placeholder="Short description" value="${esc(m?.sub || '')}"><p class="text-[11px] font-extrabold text-slate-500 mb-1.5">Days (leave empty = every day)</p><div id="mDays" class="flex gap-1 mb-4">${chips(0, days)}</div><div class="space-y-2"><button id="mSave" class="${BTN}">Save</button>${isNew || base ? '' : `<button id="mDel" class="${DANGER}">Delete mission</button>`}<button id="mNo" class="${BTN2}">Cancel</button></div>`);
     bindChips($('mDays'), days);
     $('mNo').onclick = () => { o.remove(); mgMissions(); };
     $('mSave').onclick = () => {
       const name = $('mNm').value.trim(), v = { icon: $('mIc').value.trim() || '⭐', sub: $('mSub').value.trim(), days: days.slice().sort() };
-      if (!name) return A.toast('Isi nama misi');
+      if (!name) return A.toast('Enter a mission name');
       if (base) c.edits[m.name] = v;
-      else if (isNew) { if (allMissions().some(x => x.name === name)) return A.toast('Nama sudah dipakai'); c.custom.push({ name, color: BASE[c.custom.length % BASE.length].color, ...v }); }
+      else if (isNew) { if (allMissions().some(x => x.name === name)) return A.toast('That name is already used'); c.custom.push({ name, color: BASE[c.custom.length % BASE.length].color, ...v }); }
       else Object.assign(c.custom.find(x => x.name === m.name), v);
       A.save(); A.renderAll(); o.remove(); mgMissions();
     };
@@ -3690,18 +3691,18 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
     const { aiConfig, ...rest } = db();
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(rest)], { type: 'application/json' }));
-    a.download = `asah-cadangan-${new Date().toLocaleDateString('en-CA')}.json`; a.click();
+    a.download = `asah-backup-${new Date().toLocaleDateString('en-CA')}.json`; a.click();
   }
   function settings() {
     guard(() => {
       const has = !!db().pinHash;
-      const o = sheet(`<h3 class="${H3}">Pengaturan & Cadangan</h3><div class="space-y-2"><button id="gBk" class="${BTN2}">📥 Unduh cadangan</button><button id="gRs" class="${BTN2}">📤 Pulihkan dari file</button><button id="gPin" class="${BTN2}">🔒 ${has ? 'Ganti / hapus PIN' : 'Pasang PIN orang tua'}</button><button id="gRp" class="${DANGER}">🧹 Reset progres</button><button id="gRa" class="${DANGER}">💥 Reset total</button><button id="gX" class="${BTN2}">Tutup</button></div><input id="gFile" type="file" accept=".json,application/json" class="hidden">`);
+      const o = sheet(`<h3 class="${H3}">Settings & Backup</h3><div class="space-y-2"><button id="gBk" class="${BTN2}">📥 Download backup</button><button id="gRs" class="${BTN2}">📤 Restore from file</button><button id="gPin" class="${BTN2}">🔒 ${has ? 'Change / remove PIN' : 'Set parent PIN'}</button><button id="gRp" class="${DANGER}">🧹 Reset progress</button><button id="gRa" class="${DANGER}">💥 Full reset</button><button id="gX" class="${BTN2}">Close</button></div><input id="gFile" type="file" accept=".json,application/json" class="hidden">`);
       $('gX').onclick = () => o.remove();
-      $('gBk').onclick = () => { backup(); A.toast('📥 Cadangan diunduh'); };
+      $('gBk').onclick = () => { backup(); A.toast('📥 Backup downloaded'); };
       $('gRs').onclick = () => $('gFile').click();
       $('gFile').onchange = async e => {
-        try { const d = JSON.parse(await e.target.files[0].text()); if (!d.days) throw 0; A.apply(d, Date.now()); A.save(); o.remove(); A.toast('✅ Data dipulihkan'); }
-        catch { A.toast('File tidak valid'); }
+        try { const d = JSON.parse(await e.target.files[0].text()); if (!d.days) throw 0; A.apply(d, Date.now()); A.save(); o.remove(); A.toast('✅ Data restored'); }
+        catch { A.toast('Invalid file'); }
       };
       $('gPin').onclick = () => { o.remove(); pinSheet(); };
       $('gRp').onclick = () => { o.remove(); confirmReset('progress'); };
@@ -3710,32 +3711,32 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
   }
   function pinSheet() {
     const has = !!db().pinHash;
-    const o = sheet(`<h3 class="${H3}">PIN orang tua</h3><p class="text-xs text-slate-400 font-bold mb-3">PIN mengunci edit jadwal, edit misi, cadangan, dan reset. Mencentang misi dan bermain tetap bebas.</p><input id="pNew" type="password" inputmode="numeric" maxlength="4" placeholder="4 digit angka" class="${INP} text-center text-xl tracking-widest mb-3"><div class="space-y-2"><button id="pSave" class="${BTN}">Simpan PIN</button>${has ? `<button id="pDel" class="${DANGER}">Hapus PIN</button>` : ''}<button id="pNo" class="${BTN2}">Batal</button></div>`);
+    const o = sheet(`<h3 class="${H3}">Parent PIN</h3><p class="text-xs text-slate-400 font-bold mb-3">The PIN locks schedule edits, mission edits, backup and reset. Ticking missions and playing games stay open.</p><input id="pNew" type="password" inputmode="numeric" maxlength="4" placeholder="4 digits" class="${INP} text-center text-xl tracking-widest mb-3"><div class="space-y-2"><button id="pSave" class="${BTN}">Save PIN</button>${has ? `<button id="pDel" class="${DANGER}">Remove PIN</button>` : ''}<button id="pNo" class="${BTN2}">Cancel</button></div>`);
     $('pNo').onclick = () => o.remove();
-    $('pSave').onclick = async () => { const v = $('pNew').value; if (!/^\d{4}$/.test(v)) return A.toast('PIN harus 4 angka'); db().pinHash = await hash(v); A.save(); o.remove(); A.toast('🔒 PIN tersimpan'); };
-    if (has) $('pDel').onclick = () => { delete db().pinHash; A.save(); o.remove(); A.toast('PIN dihapus'); };
+    $('pSave').onclick = async () => { const v = $('pNew').value; if (!/^\d{4}$/.test(v)) return A.toast('PIN must be 4 digits'); db().pinHash = await hash(v); A.save(); o.remove(); A.toast('🔒 PIN saved'); };
+    if (has) $('pDel').onclick = () => { delete db().pinHash; A.save(); o.remove(); A.toast('PIN removed'); };
   }
   function confirmReset(kind) {
     const all = kind === 'all';
-    const o = sheet(`<h3 class="${H3}">${all ? 'Reset total' : 'Reset progres'}</h3><p class="text-xs text-slate-500 font-bold mb-3">${all ? 'Semua data kembali seperti baru: bintang, riwayat, diary, jadwal, dan misi buatan.' : 'Bintang, riwayat misi, kuis, album stiker, diary, dan log dihapus. Jadwal, misi, dan profil tetap.'} Perubahan ini ikut berlaku di <b>semua perangkat</b>. Cadangan diunduh otomatis.</p><input id="rIn" class="${INP} text-center mb-3" placeholder="Ketik RESET"><div class="space-y-2"><button id="rGo" class="${DANGER}">Reset sekarang</button><button id="rNo" class="${BTN2}">Batal</button></div>`);
+    const o = sheet(`<h3 class="${H3}">${all ? 'Full reset' : 'Reset progress'}</h3><p class="text-xs text-slate-500 font-bold mb-3">${all ? 'Everything goes back to brand new: stars, history, diary, schedule and custom missions.' : 'Stars, mission history, quizzes, sticker album, diary and logs are cleared. Schedule, missions and profile stay.'} This also applies on <b>all devices</b>. A backup is downloaded automatically.</p><input id="rIn" class="${INP} text-center mb-3" placeholder="Type RESET"><div class="space-y-2"><button id="rGo" class="${DANGER}">Reset now</button><button id="rNo" class="${BTN2}">Cancel</button></div>`);
     $('rNo').onclick = () => o.remove();
     $('rGo').onclick = () => {
-      if ($('rIn').value.trim().toUpperCase() !== 'RESET') return A.toast('Ketik RESET dulu');
+      if ($('rIn').value.trim().toUpperCase() !== 'RESET') return A.toast('Type RESET first');
       backup();
       if (all) { const k = db(); A.apply({ profile: { name: 'Malika', avatar: 'girl' }, days: {}, diaries: [], insights: [], schedules: [], kindCustom: [], activityLog: [], pinHash: k.pinHash }, Date.now()); A.save(); }
       else { const d = db(); d.days = {}; d.diaries = []; d.insights = []; d.activityLog = []; d.quizHistory = []; d.stickers = {}; d.stickerPool = {}; d.seenQ = {}; A.save(); A.renderAll(); }
-      o.remove(); A.toast('🧹 Selesai direset');
+      o.remove(); A.toast('🧹 Reset complete');
     };
   }
 
   // ---------- Pasang ke halaman ----------
   function inject() {
     if (!$('mgMissions') && $('missionList')) {
-      $('missionList').insertAdjacentHTML('beforebegin', '<button id="mgMissions" class="mb-3 px-3.5 py-1.5 rounded-full bg-slate-50 border border-purple-100 text-xs font-extrabold text-slate-600 active:scale-95 transition">✏️ Atur misi</button>');
+      $('missionList').insertAdjacentHTML('beforebegin', '<button id="mgMissions" class="mb-3 px-3.5 py-1.5 rounded-full bg-slate-50 border border-purple-100 text-xs font-extrabold text-slate-600 active:scale-95 transition">✏️ Manage missions</button>');
       $('mgMissions').onclick = mgMissions;
     }
     if (!$('mgSettings') && $('freshDayBtn')) {
-      $('freshDayBtn').insertAdjacentHTML('beforebegin', '<button id="mgSettings" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-slate-50 text-slate-600 font-extrabold text-sm border border-purple-100 hover:bg-purple-50 transition">⚙️ Pengaturan & Cadangan</button>');
+      $('freshDayBtn').insertAdjacentHTML('beforebegin', '<button id="mgSettings" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-slate-50 text-slate-600 font-extrabold text-sm border border-purple-100 hover:bg-purple-50 transition">⚙️ Settings & Backup</button>');
       $('mgSettings').onclick = () => { $('closeDrawerBtn')?.click(); settings(); };
     }
   }
@@ -3774,7 +3775,7 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
     off:  svg(CLOUD + '<path d="M3 3l18 18"/>'),
     lock: svg('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>')
   };
-  const TIP = { ok: 'Tersinkron', busy: 'Menyinkronkan…', off: 'Offline - ketuk untuk coba lagi', lock: 'Ketuk untuk isi passcode' };
+  const TIP = { ok: 'Synced', busy: 'Syncing…', off: 'Offline - tap to retry', lock: 'Tap to enter passcode' };
   const COLOR = { off: '#94A3B8', lock: '#FF6B9D' };
   const btn = document.getElementById('syncBtn');
   const dot = document.getElementById('syncDot');
@@ -3794,7 +3795,7 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
   };
 
   async function askPass() {
-    const p = window.prompt('Masukkan passcode sinkron ASAH:');
+    const p = window.prompt('Enter the ASAH sync passcode:');
     if (!p) return false;
     pass = p.trim();
     localStorage.setItem(PASS_KEY, pass);
