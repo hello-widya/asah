@@ -1,4 +1,4 @@
-const CACHE = 'asah-v2'; // naikkan angkanya (v2, v3…) kalau mau paksa refresh cache
+const CACHE = 'asah-v3'; // naikkan angkanya (v2, v3…) kalau mau paksa refresh cache
 const SHELL = ['./', 'index.html', 'sync.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
