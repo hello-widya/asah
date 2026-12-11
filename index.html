@@ -429,6 +429,12 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
   html.dark .to-teal-200{--tw-gradient-to:#2D5654 var(--tw-gradient-to-position)}
   html.dark .to-yellow-200{--tw-gradient-to:#585131 var(--tw-gradient-to-position)}
   html.dark .border-rose-200{border-color:#6B2D3C}
+  html.dark .bg-amber-50{background-color:#4F3E1C}
+  html.dark .bg-emerald-50{background-color:#1B4636}
+  html.dark .border-amber-200{border-color:#6B5424}
+  html.dark .border-emerald-200{border-color:#2F6B53}
+  html.dark .text-amber-600{color:#FCD34D}
+  html.dark .text-emerald-700{color:#6EE7B7}
 </style>
 </head>
 <body>
@@ -626,9 +632,9 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
     <!-- Greeting + Cute 3D-Style Chibi Mascot -->
     <div class="flex items-center justify-between gap-2 mb-5">
       <div class="flex-1">
-        <button id="editNameTrigger" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-purple-700 bg-purple-100/90 px-3 py-1 rounded-full mb-1.5 cursor-default">
+        <div id="editNameTrigger" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-purple-700 bg-purple-100/90 px-3 py-1 rounded-full mb-1.5 select-none">
           <span id="homeGreetingName">Hi, Malika! 👋</span>
-        </button>
+        </div>
         <h1 class="font-display font-bold text-[24px] sm:text-[28px] text-slate-800 leading-[1.18]">
           Ready to do something awesome today?
         </h1>
@@ -826,7 +832,6 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
     <div class="mb-4">
       <div class="flex items-center justify-between mb-3">
         <h3 class="font-display font-bold text-lg text-slate-800">Learning Garden</h3>
-        <button data-go="insights" class="text-xs font-extrabold text-purple-600 hover:underline">Insights Corner</button>
       </div>
 
       <div class="grid grid-cols-2 gap-3.5">
@@ -1189,7 +1194,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
         <div class="z-10 max-w-[68%]">
           <span class="inline-block bg-white/20 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold mb-1">Grade 3 • Semester 2</span>
           <h3 class="font-display font-bold text-xl leading-tight mb-1">Play & Earn Stars! 🚀</h3>
-          <p class="text-xs text-sky-50 font-bold">Unlimited AI-generated questions or offline quiz! Earn +1 ⭐ per subject daily.</p>
+          <p class="text-xs text-sky-50 font-bold">Unlimited AI-generated questions or offline quiz! Get every answer right to earn a 🎀 sticker, then swap stickers for ⭐.</p>
         </div>
         <span class="text-5xl animate-float z-10">🎯</span>
       </div>
@@ -1261,7 +1266,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
           <div class="flex-1 min-w-0">
             <div class="flex items-center justify-between mb-0.5">
               <h4 class="font-display font-bold text-base text-slate-800">Mathematics</h4>
-              <span id="badgeGameMath" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700">+1 ⭐</span>
+              <span id="badgeGameMath" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700">🎀 Sticker</span>
             </div>
             <p class="text-xs text-slate-500 font-bold">Multiplication, Division, Fractions & Time</p>
           </div>
@@ -1280,7 +1285,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
           <div class="flex-1 min-w-0">
             <div class="flex items-center justify-between mb-0.5">
               <h4 class="font-display font-bold text-base text-slate-800">English Fun</h4>
-              <span id="badgeGameEnglish" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700">+1 ⭐</span>
+              <span id="badgeGameEnglish" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700">🎀 Sticker</span>
             </div>
             <p class="text-xs text-slate-500 font-bold">Daily Routines, Telling Time & Prepositions</p>
           </div>
@@ -1299,7 +1304,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
           <div class="flex-1 min-w-0">
             <div class="flex items-center justify-between mb-0.5">
               <h4 class="font-display font-bold text-base text-slate-800">Science (IPAS)</h4>
-              <span id="badgeGameScience" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">+1 ⭐</span>
+              <span id="badgeGameScience" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">🎀 Sticker</span>
             </div>
             <p class="text-xs text-slate-500 font-bold">Energy, Matter, Weather & Landforms</p>
           </div>
@@ -1438,7 +1443,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
   </button>
 
   <button class="nav-btn" data-go="diary">
-    <svg class="w-5 h-5 mb-0.5 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+    <svg class="w-5 h-5 mb-0.5 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm8 11.2 3.3-3.1c.9-.9.9-2.3 0-3.2-.8-.8-2.1-.8-2.9 0L12 9.3l-.4-.4c-.8-.8-2.1-.8-2.9 0-.9.9-.9 2.3 0 3.2l3.3 3.1z"/></svg>
     <span>Diary</span>
   </button>
 </nav>
@@ -1565,7 +1570,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
   const starsForDay = k => {
     const d = db.days[k] || {};
     const mBonus = missionNames.every(x => d.missions?.[x]) ? 1 : 0;
-    return mBonus + checkedCount(d.bites) + checkedCount(d.kind) + checkedCount(d.games) + (d.bonus || 0);
+    return mBonus + checkedCount(d.bites) + checkedCount(d.kind) + (d.bonus || 0); // bintang quiz hanya lewat tukar stiker (d.bonus)
   };
 
   const allStars = () => Object.keys(db.days).reduce((n, k) => n + starsForDay(k), 0);
@@ -1743,7 +1748,6 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
     };
   });
 
-  $('editNameTrigger').onclick = openProfileModal;
   $('drawerUserBadge').onclick = () => {
     toggleDrawer(false);
     openProfileModal();
@@ -2438,7 +2442,7 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
 
     // Home Continue Cards
     $('cardGamesBar').style.width = Math.round((gc / 3) * 100) + '%';
-    $('cardGamesPct').textContent = `${gc}/3 ⭐`;
+    $('cardGamesPct').textContent = `${gc}/3 ✓`;
 
     $('cardMissionBar').style.width = pct + '%';
     $('cardMissionPct').textContent = pct + '%';
@@ -2454,12 +2458,12 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
     $('missionHeroBadge').textContent = `${mc} / ${missions.length} Completed`;
     $('bitesPillTop').textContent = `${bc}/3 ⭐`;
     $('kindPillTop').textContent = `${kc}/${totalKindCount} ⭐`;
-    $('gamesPillTop').textContent = `${gc}/3 ⭐`;
+    $('gamesPillTop').textContent = `${gc}/3 ✓`;
 
     // Game Subject Badges
     const updateGameBadge = (id, key) => {
       const done = !!d.games[key];
-      $(id).textContent = done ? 'Earned ⭐' : '+1 ⭐';
+      $(id).textContent = done ? 'Done ✓' : '🎀 Sticker';
       $(id).className = done
         ? 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700'
         : 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700';
@@ -3336,32 +3340,24 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
     $('resultTitle').textContent = activeGame.score === totalQ ? `Perfect Score, ${userName()}!` : passed ? `Great Job, ${userName()}!` : 'Nice Try! Keep Practicing!';
     $('resultSubtitle').textContent = `You answered ${activeGame.score} out of ${totalQ} correctly!`;
 
-    logActivity('🎮', `${subjLabel} Quiz (${activeGame.score}/${totalQ})`, passed && !alreadyEarned ? '+1 ⭐' : '');
+    const perfect = activeGame.score === totalQ;
+    const sticker = perfect ? giveSticker(totalQ) : '';
+    logActivity('🎮', `${subjLabel} Quiz (${activeGame.score}/${totalQ})`, perfect ? `🎀 ${sticker}` : '');
 
-    if (passed) {
-      if (!alreadyEarned) {
-        d.games[activeGame.subject] = true;
-        save();
-        renderAll();
-        playTone('fanfare');
-        burstConfetti(65);
-        showToast('⭐ +1 Garden Star Earned!');
-        $('resultStarBanner').textContent = '⭐ +1 Garden Star Earned Today!';
-      } else {
-        save();
-        renderAll();
-        playTone('star');
-        burstConfetti(30);
-        $('resultStarBanner').textContent = '⭐ Today’s Star Already Collected!';
-      }
+    if (passed && !alreadyEarned) d.games[activeGame.subject] = true; // tanda: quiz mapel ini sudah dikerjakan hari ini
+    save();
+    renderAll();
+    if (perfect) {
+      playTone('fanfare'); burstConfetti(65);
+      showToast('🎀 Stiker baru!');
+      $('resultStarBanner').textContent = `🎀 Stiker baru: ${sticker}. Tukar jadi ⭐ di Progress!`;
+    } else if (passed) {
+      playTone('star'); burstConfetti(30);
+      $('resultStarBanner').textContent = '👏 Lulus! Jawab benar semua untuk dapat 🎀 stiker.';
     } else {
-      save();
-      renderAll();
       playTone('pop');
-      $('resultStarBanner').textContent = `🎯 Answer at least ${minPass} correctly to earn +1 ⭐!`;
+      $('resultStarBanner').textContent = '🎯 Jawab benar semua untuk dapat 🎀 stiker. Ayo coba lagi!';
     }
-    if (activeGame.score === totalQ) $('resultStarBanner').textContent += ` • 🎀 Stiker baru: ${giveSticker(totalQ)}`;
-    else if (passed) $('resultStarBanner').textContent += ' • Benar semua untuk dapat stiker 🎀';
   }
 
   document.addEventListener('click', e => {
@@ -3527,7 +3523,16 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
   // ---------- Jadwal mingguan ----------
   let sel = dow();
   const toMin = t => { const [h, m] = (t || '').split(':').map(Number); return isNaN(h) ? null : h * 60 + (m || 0); };
-  const itemsOn = d => db().schedules.filter(e => (e.days || []).includes(d)).sort((a, b) => (a.start || '').localeCompare(b.start || ''));
+  const byStart = (a, b) => (a.start || '').localeCompare(b.start || '');
+  const dkey = d => (d || new Date()).toLocaleDateString('en-CA');
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const fmt = k => new Date(k + 'T00:00:00').toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' });
+  const holidays = () => (db().holidays ??= []);
+  const holidayOn = k => holidays().find(h => h.from <= k && k <= h.to);
+  const itemsOn = d => db().schedules.filter(e => !e.date && (e.days || []).includes(d)).sort(byStart);   // rutin mingguan
+  const eventsOn = k => db().schedules.filter(e => e.date === k).sort(byStart);                          // acara sekali
+  const agenda = k => (holidayOn(k) ? [] : itemsOn(dow(new Date(k + 'T00:00:00')))).concat(eventsOn(k)).sort(byStart);
+  const evTag = e => (e.parent ? '👨‍👩‍👧 ' : '') + esc(e.name);
   function migrate() {
     let ch = false;
     db().schedules.forEach(e => {
@@ -3542,7 +3547,15 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
     const tabs = DAYS.map((n, i) => `<button data-day="${i+1}" class="flex-1 py-2 rounded-xl text-xs font-extrabold ${sel === i+1 ? ON.join(' ') : 'bg-white text-slate-500 border border-purple-100'}">${n}</button>`).join('');
     const one = itemsOn(sel).map(cell).join('') || '<p class="text-center text-xs text-slate-400 font-bold py-6">Belum ada kegiatan di hari ini.</p>';
     const grid = DAYS.map((n, i) => `<div class="min-w-0"><div class="text-center text-xs font-extrabold py-1.5 rounded-xl mb-2 ${dow() === i+1 ? ON.join(' ') : OFF.join(' ')}">${n}</div><div class="space-y-1.5">${itemsOn(i+1).map(cell).join('')}</div></div>`).join('');
-    m.innerHTML = `<div class="flex items-center justify-between mb-3"><p class="text-xs font-extrabold text-slate-500">Jadwal mingguan</p><button data-add aria-label="Tambah kegiatan" class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white text-2xl leading-none font-bold shadow-md">+</button></div><div class="sm:hidden"><div class="flex gap-1 mb-3">${tabs}</div><div class="space-y-2">${one}</div></div><div class="hidden sm:grid grid-cols-7 gap-1.5">${grid}</div>`;
+    const t = dkey(), now = holidayOn(t);
+    const evs = db().schedules.filter(e => e.date && e.date >= t).sort((a, b) => (a.date + (a.start || '')).localeCompare(b.date + (b.start || '')));
+    const hls = holidays().filter(h => h.to >= t).sort((a, b) => a.from.localeCompare(b.from));
+    const evCard = e => `<button data-ev="${e.id}" class="w-full text-left rounded-2xl bg-amber-50 border border-amber-200 px-3 py-2 active:scale-95 transition"><span class="block text-[11px] font-extrabold text-amber-600">${fmt(e.date)}${e.start ? ' • ' + esc(e.start) + (e.end ? '–' + esc(e.end) : '') : ''}</span><span class="block text-sm font-bold text-slate-800">${evTag(e)}</span>${e.note ? `<span class="block text-[11px] text-slate-400 font-bold">${esc(e.note)}</span>` : ''}</button>`;
+    const hlCard = h => `<button data-hl="${h.id}" class="w-full text-left rounded-2xl bg-emerald-50 border border-emerald-200 px-3 py-2 active:scale-95 transition"><span class="block text-sm font-bold text-slate-800">🏖️ ${esc(h.name)}</span><span class="block text-[11px] font-extrabold text-emerald-700">${fmt(h.from)}${h.to !== h.from ? ' – ' + fmt(h.to) : ''}</span></button>`;
+    const extra = (now ? `<div class="rounded-2xl bg-emerald-50 border border-emerald-200 px-3 py-2 mt-4 text-xs font-extrabold text-emerald-700">🏖️ Sedang libur: ${esc(now.name)} (sampai ${fmt(now.to)}). Jadwal rutin dijeda.</div>` : '')
+      + (hls.length ? `<p class="text-xs font-extrabold text-slate-500 mt-4 mb-2">🏖️ Masa libur</p><div class="space-y-2">${hls.map(hlCard).join('')}</div>` : '')
+      + (evs.length ? `<p class="text-xs font-extrabold text-slate-500 mt-4 mb-2">📌 Acara & agenda</p><div class="space-y-2">${evs.map(evCard).join('')}</div>` : '');
+    m.innerHTML = `<div class="flex items-center justify-between mb-3"><p class="text-xs font-extrabold text-slate-500">Rutin mingguan <span class="font-bold text-slate-400">(dijeda saat libur)</span></p><button data-add aria-label="Tambah" class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white text-2xl leading-none font-bold shadow-md">+</button></div><div class="sm:hidden"><div class="flex gap-1 mb-3">${tabs}</div><div class="space-y-2">${one}</div></div><div class="hidden sm:grid grid-cols-7 gap-1.5">${grid}</div>${extra}`;
   }
   function editSched(id) {
     guard(() => {
@@ -3566,17 +3579,70 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
       };
     });
   }
+  function askDel(title, onYes) {
+    const c = sheet(`<h3 class="${H3}">${title}</h3><p class="text-xs text-slate-400 font-bold mb-4">Tindakan ini tidak bisa dibatalkan.</p><div class="space-y-2"><button id="dYes2" class="${DANGER}">Ya, hapus</button><button id="dNo2" class="${BTN2}">Batal</button></div>`);
+    $('dNo2').onclick = () => c.remove();
+    $('dYes2').onclick = () => { c.remove(); onYes(); };
+  }
+  function addChooser() {
+    guard(() => {
+      const o = sheet(`<h3 class="${H3}">Tambah apa?</h3><div class="space-y-2"><button id="cW" class="${BTN2}">🔁 Kegiatan rutin mingguan</button><button id="cE" class="${BTN2}">📌 Acara sekali (tanggal tertentu)</button><button id="cH" class="${BTN2}">🏖️ Masa libur</button><button id="cX" class="${BTN2}">Batal</button></div>`);
+      $('cX').onclick = () => o.remove();
+      $('cW').onclick = () => { o.remove(); editSched(); };
+      $('cE').onclick = () => { o.remove(); editEvent(); };
+      $('cH').onclick = () => { o.remove(); editHoliday(); };
+    });
+  }
+  function editEvent(id) {
+    guard(() => {
+      const ex = db().schedules.find(x => x.id === id && x.date);
+      const e = ex || { name: '', date: dkey(), start: '', end: '', note: '', parent: false };
+      const o = sheet(`<h3 class="${H3}">${ex ? 'Ubah acara' : 'Acara baru'}</h3><input id="eNm" class="${INP} mb-2.5" placeholder="Nama acara (mis. Kajian orang tua murid)" value="${esc(e.name)}"><label class="block text-[11px] font-extrabold text-slate-500 mb-2.5">Tanggal<input id="eDt" type="date" class="${INP}" value="${e.date}"></label><div class="flex gap-2 mb-2.5"><label class="flex-1 text-[11px] font-extrabold text-slate-500">Mulai<input id="eSt" type="time" class="${INP}" value="${e.start || ''}"></label><label class="flex-1 text-[11px] font-extrabold text-slate-500">Selesai<input id="eEn" type="time" class="${INP}" value="${e.end || ''}"></label></div><input id="eNote" class="${INP} mb-2.5" placeholder="Catatan (mis. bawa undangan)" value="${esc(e.note || '')}"><label class="flex items-center gap-2 text-sm font-bold text-slate-600 mb-4"><input id="ePar" type="checkbox" ${e.parent ? 'checked' : ''}> 👨‍👩‍👧 Untuk orang tua</label><div class="space-y-2"><button id="eSave" class="${BTN}">Simpan</button>${ex ? `<button id="eDel" class="${DANGER}">Hapus acara</button>` : ''}<button id="eNo" class="${BTN2}">Batal</button></div>`);
+      $('eNo').onclick = () => o.remove();
+      $('eSave').onclick = () => {
+        const name = $('eNm').value.trim(), date = $('eDt').value;
+        if (!name || !date) return A.toast('Isi nama dan tanggal');
+        const v = { name, date, start: $('eSt').value, end: $('eEn').value, note: $('eNote').value.trim(), parent: $('ePar').checked, days: [] };
+        v.time = v.start || '00:00';
+        ex ? Object.assign(ex, v) : db().schedules.push({ id: 'e' + Date.now().toString(36), ...v });
+        A.save(); A.renderAll(); o.remove(); A.toast('✅ Acara tersimpan');
+      };
+      if (ex) $('eDel').onclick = () => askDel(`Hapus “${esc(e.name)}”?`, () => { db().schedules.splice(db().schedules.indexOf(ex), 1); A.save(); A.renderAll(); o.remove(); });
+    });
+  }
+  function editHoliday(id) {
+    guard(() => {
+      const ex = holidays().find(x => x.id === id);
+      const h = ex || { name: '', from: dkey(), to: dkey() };
+      const o = sheet(`<h3 class="${H3}">${ex ? 'Ubah masa libur' : 'Masa libur baru'}</h3><input id="hNm" class="${INP} mb-2.5" placeholder="Nama (mis. Libur semester)" value="${esc(h.name)}"><div class="flex gap-2 mb-2"><label class="flex-1 text-[11px] font-extrabold text-slate-500">Dari<input id="hFr" type="date" class="${INP}" value="${h.from}"></label><label class="flex-1 text-[11px] font-extrabold text-slate-500">Sampai<input id="hTo" type="date" class="${INP}" value="${h.to}"></label></div><p class="text-[11px] text-slate-400 font-bold mb-4">Selama masa libur, semua jadwal rutin mingguan dijeda. Acara sekali tetap tampil. Libur satu hari: isi tanggal yang sama.</p><div class="space-y-2"><button id="hSave" class="${BTN}">Simpan</button>${ex ? `<button id="hDel" class="${DANGER}">Hapus masa libur</button>` : ''}<button id="hNo" class="${BTN2}">Batal</button></div>`);
+      $('hNo').onclick = () => o.remove();
+      $('hSave').onclick = () => {
+        const name = $('hNm').value.trim() || 'Libur', from = $('hFr').value, to = $('hTo').value;
+        if (!from || !to || to < from) return A.toast('Cek tanggalnya ya');
+        ex ? Object.assign(ex, { name, from, to }) : holidays().push({ id: 'h' + Date.now().toString(36), name, from, to });
+        A.save(); A.renderAll(); o.remove(); A.toast('🏖️ Masa libur tersimpan');
+      };
+      if (ex) $('hDel').onclick = () => askDel(`Hapus “${esc(h.name)}”?`, () => { holidays().splice(holidays().indexOf(ex), 1); A.save(); A.renderAll(); o.remove(); });
+    });
+  }
   function renderHome() {
     const h = $('home'); if (!h) return;
     let m = $('homeSched');
     if (!m) { m = document.createElement('div'); m.id = 'homeSched'; m.className = 'mb-5'; (h.children[1] || h.lastChild).after(m); }
-    const now = new Date(), nm = now.getHours() * 60 + now.getMinutes(), list = itemsOn(dow());
+    const now = new Date(), nm = now.getHours() * 60 + now.getMinutes(), k = dkey(now), tk = dkey(addDays(now, 1));
+    const hol = holidayOn(k), list = agenda(k);
     const cur = e => { const s = toMin(e.start), en = toMin(e.end) ?? (s == null ? null : s + 60); return s != null && nm >= s && nm < en; };
     const nxt = list.find(e => { const s = toMin(e.start); return s != null && s > nm && !cur(e); });
-    const row = e => `<div class="flex items-center gap-2.5 rounded-2xl px-3 py-2 ${cur(e) ? 'bg-indigo-50 border border-indigo-200' : ''}"><span class="text-[11px] font-extrabold text-indigo-600 w-11 shrink-0">${esc(e.start || '')}</span><span class="flex-1 min-w-0 truncate text-sm font-bold text-slate-700">${esc(e.name)}</span>${cur(e) ? '<span class="text-[10px] font-extrabold text-indigo-600">Sekarang</span>' : e === nxt ? '<span class="text-[10px] font-extrabold text-amber-600">Berikutnya</span>' : ''}</div>`;
-    const tmr = itemsOn(dow(new Date(Date.now() + 864e5))).filter(e => e.note);
-    const prep = now.getHours() >= 15 && tmr.length ? `<div class="mt-2 pt-2 border-t border-slate-100"><p class="text-xs font-extrabold text-slate-500 mb-1">🎒 Siapkan untuk besok</p>${tmr.map(e => `<p class="text-xs font-bold text-slate-600 px-1">${esc(e.name)}: ${esc(e.note)}</p>`).join('')}</div>` : '';
-    m.innerHTML = list.length || prep ? `<div class="soft-card p-3.5"><div class="flex items-center justify-between mb-1.5"><p class="text-xs font-extrabold text-slate-500">⏰ Jadwal hari ini</p><button id="hsGo" class="text-[11px] font-extrabold text-purple-600">Lihat</button></div>${list.length ? list.map(row).join('') : '<p class="text-xs text-slate-400 font-bold px-1 py-2">Tidak ada jadwal hari ini 🎉</p>'}${prep}</div>` : '';
+    const row = e => `<div class="flex items-center gap-2.5 rounded-2xl px-3 py-2 ${cur(e) ? 'bg-indigo-50 border border-indigo-200' : ''}"><span class="text-[11px] font-extrabold text-indigo-600 w-11 shrink-0">${esc(e.start || '')}</span><span class="flex-1 min-w-0 truncate text-sm font-bold text-slate-700">${e.date ? '📌 ' : ''}${evTag(e)}</span>${cur(e) ? '<span class="text-[10px] font-extrabold text-indigo-600">Sekarang</span>' : e === nxt ? '<span class="text-[10px] font-extrabold text-amber-600">Berikutnya</span>' : ''}</div>`;
+    const tmr = agenda(tk).filter(e => e.note || e.date);
+    const prep = now.getHours() >= 15 && tmr.length ? `<div class="mt-2 pt-2 border-t border-slate-100"><p class="text-xs font-extrabold text-slate-500 mb-1">🎒 Siapkan untuk besok</p>${tmr.map(e => `<p class="text-xs font-bold text-slate-600 px-1">${evTag(e)}${e.note ? ': ' + esc(e.note) : ''}</p>`).join('')}</div>` : '';
+    const soon = db().schedules.filter(e => e.date && e.date > tk && e.date <= dkey(addDays(now, 7))).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3);
+    const nextHol = hol ? null : holidays().filter(x => x.from > k && x.from <= dkey(addDays(now, 14))).sort((a, b) => a.from.localeCompare(b.from))[0];
+    const up = soon.length || nextHol ? `<div class="mt-2 pt-2 border-t border-slate-100"><p class="text-xs font-extrabold text-slate-500 mb-1">📅 Akan datang</p>${nextHol ? `<p class="text-xs font-bold text-slate-600 px-1">🏖️ ${esc(nextHol.name)}: ${fmt(nextHol.from)}</p>` : ''}${soon.map(e => `<p class="text-xs font-bold text-slate-600 px-1">${fmt(e.date)}: ${evTag(e)}</p>`).join('')}</div>` : '';
+    const banner = hol ? `<div class="rounded-2xl bg-emerald-50 border border-emerald-200 px-3 py-2 mb-1.5 text-xs font-extrabold text-emerald-700">🏖️ Libur: ${esc(hol.name)} • sampai ${fmt(hol.to)}</div>` : '';
+    const body = list.length ? list.map(row).join('') : (hol ? '' : '<p class="text-xs text-slate-400 font-bold px-1 py-2">Tidak ada jadwal hari ini 🎉</p>');
+    const any = db().schedules.length || holidays().length;
+    m.innerHTML = any ? `<div class="soft-card p-3.5"><div class="flex items-center justify-between mb-1.5"><p class="text-xs font-extrabold text-slate-500">⏰ Jadwal hari ini</p><button id="hsGo" class="text-[11px] font-extrabold text-purple-600">Lihat</button></div>${banner}${body}${prep}${up}</div>` : '';
     if ($('hsGo')) $('hsGo').onclick = () => A.go('schedule');
   }
 
@@ -3676,8 +3742,10 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
   $('schedMount').onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.day) { sel = +b.dataset.day; renderSched(); }
-    else if (b.hasAttribute('data-add')) editSched();
+    else if (b.hasAttribute('data-add')) addChooser();
     else if (b.dataset.ed) editSched(b.dataset.ed);
+    else if (b.dataset.ev) editEvent(b.dataset.ev);
+    else if (b.dataset.hl) editHoliday(b.dataset.hl);
   };
   window.ASAHX = { render() { migrate(); rebuild(); renderSched(); renderHome(); inject(); } };
   setInterval(renderHome, 60000);
