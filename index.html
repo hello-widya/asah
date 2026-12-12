@@ -3512,9 +3512,9 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
 /* ASAH — CATATAN UNTUK PENGEMBANGAN
    Seluruh aplikasi ada di file ini (index.html). File lain jarang berubah:
    sw.js (service worker/offline), manifest.webmanifest (PWA), icons/, api/sync.js (server sinkron).
-   Sinkron: client memanggil /api/sync (header x-passcode) -> Upstash Redis. Data utama: localStorage 'asahLittleWorld_v1',
-   disinkronkan "yang terbaru menang" lewat db.updatedAt. API key Gemini (db.aiConfig) tidak ikut disinkron.
-   Bagian di bawah: (1) manage.js = jadwal mingguan, atur misi, cadangan/reset, PIN; (2) sync.js = sinkron + service worker. */
+   Sinkron: client memanggil POST /api/sync (id = hash kode sinkron) -> Upstash Redis. Data utama: localStorage 'asahLittleWorld_v1',
+   digabung per item, yang terakhir diubah menang. API key Gemini (db.aiConfig) tidak ikut disinkron.
+   Bagian di bawah: (1) manage.js = jadwal mingguan, atur misi, cadangan/reset, PIN; (2) sync = sinkron (kode bebas, gabung per item) + service worker. */
 // ASAH: jadwal mingguan, atur misi, cadangan/reset, PIN orang tua
 (() => {
   const A = window.ASAH; if (!A) return;
@@ -3768,8 +3768,9 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
   function settings() {
     guard(() => {
       const has = !!db().pinHash;
-      const o = sheet(`<h3 class="${H3}">Settings & Backup</h3><div class="space-y-2"><button id="gBk" class="${BTN2}">📥 Download backup</button><button id="gRs" class="${BTN2}">📤 Restore from file</button><button id="gPin" class="${BTN2}">🔒 ${has ? 'Change / remove PIN' : 'Set parent PIN'}</button><button id="gRp" class="${DANGER}">🧹 Reset progress</button><button id="gRa" class="${DANGER}">💥 Full reset</button><button id="gX" class="${BTN2}">Close</button></div><input id="gFile" type="file" accept=".json,application/json" class="hidden">`);
+      const o = sheet(`<h3 class="${H3}">Settings & Backup</h3><div class="space-y-2"><button id="gSy" class="${BTN2}">☁️ Sync code</button><button id="gBk" class="${BTN2}">📥 Download backup</button><button id="gRs" class="${BTN2}">📤 Restore from file</button><button id="gPin" class="${BTN2}">🔒 ${has ? 'Change / remove PIN' : 'Set parent PIN'}</button><button id="gRp" class="${DANGER}">🧹 Reset progress</button><button id="gRa" class="${DANGER}">💥 Full reset</button><button id="gX" class="${BTN2}">Close</button></div><input id="gFile" type="file" accept=".json,application/json" class="hidden">`);
       $('gX').onclick = () => o.remove();
+      $('gSy').onclick = () => { o.remove(); window.ASAHSync.open(); };
       $('gBk').onclick = () => { backup(); A.toast('📥 Backup downloaded'); };
       $('gRs').onclick = () => $('gFile').click();
       $('gFile').onchange = async e => {
@@ -4066,14 +4067,16 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
 
   // ---------- Parent mode ----------
   function forgotPin(after) {
-    const o = sheet(`<h3 class="${H3}">Forgot PIN?</h3><p class="text-xs text-slate-400 font-bold mb-3">Enter your ASAH sync passcode to reset the parent PIN. It’s the passcode you saved as ASAH_PASSCODE in Vercel.</p><input id="fpIn" type="password" class="${INP} mb-2" placeholder="Sync passcode"><p id="fpErr" class="text-xs text-rose-500 font-bold mb-2 hidden"></p><div class="space-y-2"><button id="fpOk" class="${BTN}">Reset PIN</button><button id="fpNo" class="${BTN2}">Cancel</button></div>`);
+    const o = sheet(`<h3 class="${H3}">Forgot PIN?</h3><p class="text-xs text-slate-400 font-bold mb-3">Enter your ASAH sync code to reset the parent PIN.</p><input id="fpIn" type="password" class="${INP} mb-2" placeholder="Sync code"><p id="fpErr" class="text-xs text-rose-500 font-bold mb-2 hidden"></p><div class="space-y-2"><button id="fpOk" class="${BTN}">Reset PIN</button><button id="fpNo" class="${BTN2}">Cancel</button></div>`);
     $('fpNo').onclick = () => o.remove();
     $('fpOk').onclick = async () => {
       const err = t => { $('fpErr').textContent = t; $('fpErr').classList.remove('hidden'); };
       try {
-        const r = await fetch('/api/sync', { headers: { 'x-passcode': $('fpIn').value } });
-        if (r.status === 401) return err('Wrong passcode.');
-        if (!r.ok) return err('Server error. Try again later.');
+        if (!(await window.ASAHSync.isMyCode($('fpIn').value))) {
+          const r = await fetch('/api/sync', { headers: { 'x-passcode': $('fpIn').value } });
+          if (r.status === 401) return err('Wrong code.');
+          if (!r.ok) return err('Server error. Try again later.');
+        }
       } catch { return err('You need to be online to reset the PIN.'); }
       delete db().pinHash; A.save(); o.remove(); A.toast('PIN reset. Set a new one.'); pinSheet(after);
     };
@@ -4540,7 +4543,7 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
     else if (b.dataset.nc != null) { noteCat = b.dataset.nc; renderInsight(); }
   };
   if ($('starHistoryBtn')) $('starHistoryBtn').onclick = starHistory;
-  window.ASAHX = { colHex, childDay(k) { const hol = holidayOn(k); return { hol, routine: hol ? [] : itemsOn(dow(new Date(k + 'T00:00:00'))), events: db().schedules.filter(e => e.date === k && !(e.pOnly || e.parent)).sort(byStart) }; }, render() { migrate(); migrateDiary(); migratePin(); migrateInsight(); rebuild(); renderSched(); renderHome(); renderDiary(); renderInsight(); renderParent(); inject(); } };
+  window.ASAHX = { colHex, sheet, guard, H3, INP, BTN, BTN2, DANGER, childDay(k) { const hol = holidayOn(k); return { hol, routine: hol ? [] : itemsOn(dow(new Date(k + 'T00:00:00'))), events: db().schedules.filter(e => e.date === k && !(e.pOnly || e.parent)).sort(byStart) }; }, render() { migrate(); migrateDiary(); migratePin(); migrateInsight(); rebuild(); renderSched(); renderHome(); renderDiary(); renderInsight(); renderParent(); inject(); } };
   setInterval(renderHome, 60000);
   A.renderAll();
   try { if (localStorage.getItem(PKEY) === '1') enterParent(); localStorage.removeItem('asah_parent_ts'); } catch (e) {}
@@ -4548,91 +4551,235 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
 
 </script>
 <script>
-// Sinkron ASAH antar perangkat + registrasi service worker (PWA).
+// Sinkron ASAH antar perangkat/browser (kode sinkron bebas) + registrasi service worker (PWA).
 (() => {
   if ('serviceWorker' in navigator) {
     addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   }
 
-  const PASS_KEY = 'asah_sync_pass';
-  const API = '/api/sync';
-  let pass = localStorage.getItem(PASS_KEY) || '';
-  let timer = null, busy = false, dirty = false;
+  const API = '/api/sync', META = 'asah_sync_v2';
+  const SKIP = ['aiConfig', 'updatedAt', 'logCleaned'];          // API key Gemini tetap lokal
+  const DEFAULTS = {                                              // nilai bawaan app baru: jangan menimpa data asli
+    '["profile","name"]': 'Little Star', '["profile","avatar"]': 'girl',
+    '["parentProfile","name"]': 'Parent', '["parentProfile","avatar"]': 'home'
+  };
+  const fresh = () => ({ on: false, id: '', rev: 0, joined: false, last: 0, items: {} });
+  let meta = fresh();
+  try { const m = JSON.parse(localStorage.getItem(META)); if (m && m.on && /^[a-f0-9]{64}$/.test(m.id)) meta = m; } catch (e) {}
+  const persist = () => { try { localStorage.setItem(META, JSON.stringify(meta)); } catch (e) {} };
+  localStorage.removeItem('asah_sync_pass');
 
-  // Status sinkron: ikon di menu samping + titik kecil di tombol menu kalau perlu perhatian
+  let timer = null, busy = false, again = false, err = '';
+
+  // ---------- Data <-> daftar item ----------
+  const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+  const idOf = x => !isObj(x) ? null : x.id != null ? 'i' + x.id : x.date && (x.time || x.text) ? 'd' + [x.date, x.time, x.key || x.text].join('|') : x.name ? 'n' + x.name : null;
+  const keyed = a => { const ids = a.map(idOf); return ids.every(i => i !== null) && new Set(ids).size === ids.length ? ids : null; };
+  const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36) + '.' + s.length; };
+
+  // Setiap objek/daftar dicatat sebagai wadah ({} / []), isinya jadi item sendiri-sendiri.
+  function flatten(db) {
+    const out = new Map();                                        // kunci -> { v, list, pos }
+    const walk = (v, path, list, pos) => {
+      const k = JSON.stringify(path);
+      if (isObj(v)) {
+        out.set(k, { v: {}, list, pos });
+        Object.keys(v).forEach(n => { if (v[n] !== undefined) walk(v[n], [...path, n]); });
+      } else if (Array.isArray(v) && keyed(v)) {
+        out.set(k, { v: [], list, pos });
+        const ids = keyed(v);
+        v.forEach((x, i) => walk(x, [...path, { id: ids[i] }], k, i));
+      } else out.set(k, { v, list, pos });
+    };
+    Object.keys(db).forEach(n => { if (!SKIP.includes(n) && db[n] !== undefined) walk(db[n], [n]); });
+    return out;
+  }
+
+  // Catat item mana yang berubah atau terhapus sejak terakhir dilihat.
+  function stamp() {
+    const now = Date.now(), flat = flatten(window.ASAH.get()), lists = {};
+    flat.forEach((f, k) => {
+      const h = hash(JSON.stringify(f.v)), m = meta.items[k];
+      if (!m) meta.items[k] = { h, p: null, at: now, o: null };
+      else if (m.del) Object.assign(m, { h, at: now, del: 0, p: null });
+      else if (m.h !== h) { m.h = h; m.at = now; }
+      if (f.list) (lists[f.list] ||= [])[f.pos] = meta.items[k];
+    });
+    // nomor urut di dalam daftar, supaya urutan sama di semua perangkat
+    Object.values(lists).forEach(a => a.forEach((m, i) => {
+      if (m.o !== null) return;
+      const prev = i ? a[i - 1].o : null, next = a.slice(i + 1).find(x => x.o !== null);
+      m.o = !next ? (prev === null ? now : prev + 1) : prev === null ? next.o - 1 : (prev + next.o) / 2;
+    }));
+    Object.keys(meta.items).forEach(k => {
+      const m = meta.items[k];
+      if (!flat.has(k) && !m.del) Object.assign(m, { del: 1, at: now, h: '' });
+    });
+    return flat;
+  }
+
+  // Gabungkan item dari server ke data lokal.
+  function merge(remote, flat) {
+    const win = [];
+    remote.forEach(r => {
+      const m = meta.items[r.k];
+      const h = r.del ? '' : hash(JSON.stringify(r.v));
+      if (m && meta.joined && m.at > r.at) return;               // lokal lebih baru: nanti dikirim
+      const same = m ? m.h === h && !m.del === !r.del : !!r.del;
+      meta.items[r.k] = { h, p: r.del ? 'del' : h, at: r.at, o: r.o, del: r.del ? 1 : 0 };
+      if (!same) win.push(r);
+    });
+    if (!win.length) return;
+
+    const all = new Map();
+    flat.forEach((f, k) => all.set(k, f.v));
+    win.forEach(r => { if (r.del) all.delete(r.k); else all.set(r.k, r.v); });
+
+    const db = {};
+    const entries = [...all].map(([k, v]) => ({ k, v, path: JSON.parse(k) }))
+      .sort((a, b) => a.path.length - b.path.length || ((meta.items[a.k] || {}).o || 0) - ((meta.items[b.k] || {}).o || 0));
+    const nodes = new Map([['[]', db]]);
+    entries.forEach(({ k, v, path }) => {
+      const parent = nodes.get(JSON.stringify(path.slice(0, -1)));
+      if (!parent) return;                                        // wadahnya sudah dihapus
+      const node = Array.isArray(v) && !v.length ? [] : isObj(v) && !Object.keys(v).length ? {} : v;
+      const last = path[path.length - 1];
+      if (Array.isArray(parent)) parent.push(node); else parent[last] = node;
+      nodes.set(k, node);
+    });
+    window.ASAH.apply(db, window.ASAH.get().updatedAt || Date.now());
+  }
+
+  function pending(flat) {
+    const push = [], sent = [];
+    let size = 0, more = false;
+    for (const k of Object.keys(meta.items)) {
+      const m = meta.items[k], mark = m.del ? 'del' : m.h;
+      if (m.p === mark) continue;
+      const it = { k, at: m.at, o: m.o || 0 };
+      if (m.del) it.del = 1; else if (flat.has(k)) it.v = flat.get(k).v; else continue;
+      const len = JSON.stringify(it).length;
+      if (len > 850000) continue;                                 // terlalu besar untuk dikirim
+      if (push.length && (size + len > 500000 || push.length >= 400)) { more = true; break; }
+      size += len; push.push(it); sent.push([m, mark]);
+    }
+    return { push, more, commit: () => sent.forEach(([m, mark]) => { m.p = mark; }) };
+  }
+
+  async function post(id, rev, push) {
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, rev, push }) });
+    const j = await r.json().catch(() => null);
+    if (!r.ok || !j) throw new Error((j && j.error) || 'Server replied ' + r.status);
+    return j;
+  }
+
+  async function run() {
+    const session = meta;
+    // Perangkat yang baru terhubung: ambil semua data server dulu, baru kirim yang belum ada di sana.
+    if (!meta.joined) {
+      let rev = 0, res;
+      const got = [];
+      do { res = await post(meta.id, rev, []); if (meta !== session) return; got.push(...res.items); rev = res.rev; } while (res.more);
+      meta.items = {};
+      const flat = stamp();
+      merge(got, flat);
+      const onServer = new Set(got.map(r => r.k));
+      Object.entries(meta.items).forEach(([k, m]) => {
+        if (onServer.has(k) || m.del) return;
+        m.at = 1;
+        if (k in DEFAULTS && flat.has(k) && flat.get(k).v === DEFAULTS[k]) m.p = m.h;
+      });
+      meta.rev = rev; meta.joined = true; persist();
+    }
+    for (let n = 0; n < 200; n++) {
+      const box = pending(stamp());
+      const res = await post(meta.id, meta.rev, box.push);
+      if (meta !== session) return;
+      box.commit();
+      merge(res.items, stamp());
+      meta.rev = res.rev;
+      persist();
+      if (!res.more && !box.more) return;
+    }
+  }
+
+  async function sync() {
+    if (!meta.on || !window.ASAH) return paint();
+    if (busy) { again = true; return; }
+    busy = true; err = ''; paint();
+    try { await run(); if (meta.on) { meta.last = Date.now(); persist(); } }
+    catch (e) { err = e instanceof TypeError ? 'Cannot reach the server. Will retry automatically.' : e.message; }
+    busy = false; paint();
+    if (again) { again = false; soon(300); }
+  }
+  const soon = (ms = 1500) => { clearTimeout(timer); timer = setTimeout(sync, ms); };
+
+  // ---------- Status & pengaturan ----------
   const svg = p => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>';
   const CLOUD = '<path d="M7 18a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17 8.5a4.5 4.5 0 0 1 .5 9.5H7z"/>';
   const ICON = {
     ok:   svg(CLOUD + '<path d="m9.5 13 2 2 3.5-3.5"/>'),
     busy: svg(CLOUD + '<path d="M12 11v4M10 13l2 2 2-2"/>'),
     off:  svg(CLOUD + '<path d="M3 3l18 18"/>'),
-    lock: svg('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>')
+    none: svg(CLOUD)
   };
-  const TIP = { ok: 'Synced', busy: 'Syncing…', off: 'Offline - tap to retry', lock: 'Tap to enter passcode' };
-  const COLOR = { off: '#94A3B8', lock: '#FF6B9D' };
+  const TIP = { ok: 'Synced', busy: 'Syncing…', off: 'Sync problem - tap for details', none: 'Sync is off - tap to set up' };
   const btn = document.getElementById('syncBtn');
   const dot = document.getElementById('syncDot');
-  const status = k => {
-    if (btn) { btn.innerHTML = ICON[k]; btn.title = TIP[k]; btn.setAttribute('aria-label', TIP[k]);
-      btn.firstChild.style.animation = k === 'busy' ? 'pulseStar 1s ease-in-out infinite' : ''; }
-    if (dot) { dot.style.display = COLOR[k] ? 'block' : 'none'; if (COLOR[k]) dot.style.background = COLOR[k]; }
-  };
-  const pill = btn || document.createElement('button');
+  const hhmm = t => new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  const text = () => !meta.on ? 'Sync is off. Data stays in this browser only.'
+    : busy ? 'Syncing…' : err ? err
+    : meta.last ? `Synced at ${hhmm(meta.last)}. ID ${meta.id.slice(0, 8)} (must be the same on every device).` : 'Waiting for first sync…';
 
-  const headers = () => ({ 'Content-Type': 'application/json', 'x-passcode': pass });
-
-  // Data yang disinkronkan: tanpa API key Gemini (tetap lokal per perangkat)
-  const payload = () => {
-    const { aiConfig, ...rest } = window.ASAH.get();
-    return rest;
-  };
-
-  async function askPass() {
-    const p = window.prompt('Enter the ASAH sync passcode:');
-    if (!p) return false;
-    pass = p.trim();
-    localStorage.setItem(PASS_KEY, pass);
-    return true;
+  function paint() {
+    const k = !meta.on ? 'none' : busy ? 'busy' : err ? 'off' : 'ok';
+    if (btn) { btn.innerHTML = ICON[k]; btn.title = TIP[k]; btn.setAttribute('aria-label', TIP[k]); }
+    if (dot) { dot.style.display = k === 'off' ? 'block' : 'none'; dot.style.background = '#94A3B8'; }
+    const s = document.getElementById('syStatus');
+    if (s) { s.textContent = text(); s.style.color = err ? '#E11D48' : ''; }
   }
 
-  async function sync() {
-    if (busy || !window.ASAH) return;
-    if (!pass && !(await askPass())) return status('lock');
-    busy = true; status('busy');
-    try {
-      const r = await fetch(API, { headers: headers() });
-      if (r.status === 401) { pass = ''; localStorage.removeItem(PASS_KEY); busy = false; return status('lock'); }
-      if (!r.ok) throw new Error(r.status);
-      const remote = await r.json();
-      const local = window.ASAH.get();
-      const lt = local.updatedAt || 0;
+  async function connect(code) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('asah-sync:' + code));
+    meta = { ...fresh(), on: true, id: [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('') };
+    err = ''; persist();
+    return sync();
+  }
 
-      if (remote.exists && remote.updatedAt > lt) {
-        window.ASAH.apply(remote.db, remote.updatedAt);          // server lebih baru → ambil
-      } else if (!remote.exists || lt > remote.updatedAt) {
-        if (!lt) local.updatedAt = Date.now();
-        const p = await fetch(API, { method: 'PUT', headers: headers(),
-          body: JSON.stringify({ db: payload(), updatedAt: window.ASAH.get().updatedAt }) });
-        if (p.status === 409) { dirty = true; }                   // keduluan perangkat lain → tarik ulang
-        else if (!p.ok) throw new Error(p.status);
+  function open() {
+    const X = window.ASAHX;
+    X.guard(() => {
+      const o = X.sheet(`<h3 class="${X.H3}">☁️ Sync code</h3><p id="syStatus" class="text-xs text-slate-500 font-bold mb-3"></p>${meta.on
+        ? `<div class="space-y-2"><button id="syNow" class="${X.BTN}">🔄 Sync now</button><button id="syOff" class="${X.DANGER}">Turn off sync</button><button id="syX" class="${X.BTN2}">Close</button></div>`
+        : `<input id="syCode" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" class="${X.INP} mb-1.5" placeholder="At least 12 characters"><label class="flex items-center gap-2 text-xs font-bold text-slate-500 mb-2"><input id="syShow" type="checkbox"> Show code</label><p class="text-[11px] font-bold text-slate-400 mb-3">Type the same code on every phone or browser. Anyone who knows it can read your data (including the diary), so keep it secret. The Gemini API key is not synced.</p><div class="space-y-2"><button id="syOn" class="${X.BTN}">Turn on sync</button><button id="syX" class="${X.BTN2}">Close</button></div>`}`);
+      const q = id => o.querySelector('#' + id);
+      paint();
+      q('syX').onclick = () => o.remove();
+      if (meta.on) {
+        q('syNow').onclick = () => { meta.rev = 0; persist(); sync(); };
+        q('syOff').onclick = () => { meta = fresh(); err = ''; localStorage.removeItem(META); o.remove(); paint(); window.ASAH.toast('Sync turned off'); };
+      } else {
+        q('syShow').onchange = e => { q('syCode').type = e.target.checked ? 'text' : 'password'; };
+        q('syOn').onclick = () => {
+          const code = q('syCode').value.trim();
+          if (code.length < 12) return window.ASAH.toast('Code needs at least 12 characters');
+          o.remove(); connect(code).then(() => window.ASAH.toast(err ? '⚠️ ' + err : '☁️ Sync is on'));
+        };
       }
-      status('ok');
-    } catch (e) {
-      status('off');
-      dirty = true;
-    }
-    busy = false;
-    if (dirty) { dirty = false; setTimeout(sync, 3000); }
+    });
   }
+  // Dipakai "Forgot PIN": benar kalau cocok dengan kode sinkron perangkat ini.
+  async function isMyCode(code) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('asah-sync:' + code.trim()));
+    return meta.on && [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('') === meta.id;
+  }
+  window.ASAHSync = { open, isMyCode, now: sync };
 
-  if (btn) btn.onclick = () => { if (!pass) askPass().then(sync); else sync(); };
-
-  // Setiap perubahan lokal → kirim setelah jeda singkat
-  addEventListener('asah:changed', () => { clearTimeout(timer); timer = setTimeout(sync, 1500); });
-  // Cek perubahan dari perangkat lain
-  addEventListener('online', sync);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
-  setInterval(() => { if (!document.hidden) sync(); }, 20000);
+  if (btn) btn.onclick = () => { document.getElementById('closeDrawerBtn')?.click(); open(); };
+  addEventListener('asah:changed', () => soon());
+  addEventListener('online', () => soon(300));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) soon(300); });
+  setInterval(() => { if (!document.hidden) sync(); }, 30000);
 
   const start = () => window.ASAH ? sync() : setTimeout(start, 200);
   start();
