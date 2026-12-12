@@ -449,6 +449,10 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
   html.dark .border-emerald-200{border-color:#2F6B53}
   html.dark .text-amber-600{color:#FCD34D}
   html.dark .text-emerald-700{color:#6EE7B7}
+  .nav-btn.active svg{stroke-width:2.4}
+  .parent-nav .nav-btn.active{color:#0F9D8A;background:#E3F7F3}
+  html.dark .parent-nav .nav-btn.active{color:#5EEAD4;background:#143B3A}
+  body:not(.parent-mode) #mgPProfile{display:none}
 </style>
 </head>
 <body>
@@ -1448,37 +1452,18 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('cont
 <!-- BOTTOM NAVIGATION BAR -->
 
 <nav class="bottom-nav parent-nav">
-  <button class="nav-btn active" data-go="p-home"><span class="text-xl leading-none mb-0.5">🏠</span><span>Home</span></button>
-  <button class="nav-btn" data-go="p-todo"><span class="text-xl leading-none mb-0.5">✅</span><span>To-Do</span></button>
-  <button class="nav-btn" data-go="p-cal"><span class="text-xl leading-none mb-0.5">📅</span><span>Calendar</span></button>
-  <button class="nav-btn" data-go="rewards"><span class="text-xl leading-none mb-0.5">🧒</span><span>Child</span></button>
+  <button class="nav-btn active" data-go="p-home"><svg class="w-[22px] h-[22px] mb-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v10.5A1.5 1.5 0 0 0 6.5 21H10v-6h4v6h3.5a1.5 1.5 0 0 0 1.5-1.5V9"/></svg><span>Home</span></button>
+  <button class="nav-btn" data-go="p-todo"><svg class="w-[22px] h-[22px] mb-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg><span>To-Do</span></button>
+  <button class="nav-btn" data-go="p-cal"><svg class="w-[22px] h-[22px] mb-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="3.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/><path d="M8 14.5h.01M12 14.5h.01M16 14.5h.01M8 18h.01M12 18h.01"/></svg><span>Calendar</span></button>
+  <button class="nav-btn" data-go="rewards"><svg class="w-[22px] h-[22px] mb-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg><span>Child</span></button>
 </nav>
 
 <nav class="bottom-nav">
-  <button class="nav-btn active" data-go="home">
-    <svg class="w-5 h-5 mb-0.5 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3L4 9v12h5v-7h6v7h5V9l-8-6z"/></svg>
-    <span>Home</span>
-  </button>
-
-  <button class="nav-btn" data-go="missions">
-    <svg class="w-5 h-5 mb-0.5 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
-    <span>Missions</span>
-  </button>
-
-  <button class="nav-btn" data-go="games">
-    <svg class="w-5 h-5 mb-0.5 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
-    <span>Games</span>
-  </button>
-
-  <button class="nav-btn" data-go="rewards">
-    <svg class="w-5 h-5 mb-0.5 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-    <span>Progress</span>
-  </button>
-
-  <button class="nav-btn" data-go="diary">
-    <svg class="w-5 h-5 mb-0.5 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm8 11.2 3.3-3.1c.9-.9.9-2.3 0-3.2-.8-.8-2.1-.8-2.9 0L12 9.3l-.4-.4c-.8-.8-2.1-.8-2.9 0-.9.9-.9 2.3 0 3.2l3.3 3.1z"/></svg>
-    <span>Diary</span>
-  </button>
+  <button class="nav-btn active" data-go="home"><svg class="w-[22px] h-[22px] mb-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v10.5A1.5 1.5 0 0 0 6.5 21H10v-6h4v6h3.5a1.5 1.5 0 0 0 1.5-1.5V9"/></svg><span>Home</span></button>
+  <button class="nav-btn" data-go="missions"><svg class="w-[22px] h-[22px] mb-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg><span>Missions</span></button>
+  <button class="nav-btn" data-go="games"><svg class="w-[22px] h-[22px] mb-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6.5 12h4M8.5 10v4"/><path d="M15.5 13h.01M18 11h.01"/></svg><span>Games</span></button>
+  <button class="nav-btn" data-go="rewards"><svg class="w-[22px] h-[22px] mb-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>Progress</span></button>
+  <button class="nav-btn" data-go="diary"><svg class="w-[22px] h-[22px] mb-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 6.5C10.5 5 8 4.5 4 4.5v14c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-14c-4 0-6.5.5-8 2z"/><path d="M12 6.5v14"/></svg><span>Diary</span></button>
 </nav>
 
 <script>
@@ -3552,14 +3537,44 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
     ON.forEach(c => b.classList.toggle(c, i < 0)); OFF.forEach(c => b.classList.toggle(c, i >= 0));
   };
 
+  // ---------- Warna acara ----------
+  const PAL = { indigo: '#6366F1', rose: '#F43F5E', amber: '#F59E0B', emerald: '#10B981', sky: '#0EA5E9', violet: '#8B5CF6', pink: '#EC4899', teal: '#14B8A6', orange: '#F97316', slate: '#64748B' };
+  const colHex = c => PAL[c] || PAL.indigo;
+  const swatches = (id, cur) => `<div id="${id}" class="flex flex-wrap gap-2 mb-3">${Object.entries(PAL).map(([k, v]) => `<button type="button" data-col="${k}" aria-label="${k}" class="w-8 h-8 rounded-full border-2 shadow ${k === cur ? 'border-slate-800 scale-110' : 'border-white'}" style="background:${v}"></button>`).join('')}</div>`;
+  const bindSwatches = (box, set) => box.onclick = e => {
+    const b = e.target.closest('[data-col]'); if (!b) return; set(b.dataset.col);
+    box.querySelectorAll('button').forEach(x => { const on = x === b; x.classList.toggle('border-slate-800', on); x.classList.toggle('scale-110', on); x.classList.toggle('border-white', !on); });
+  };
+
+  // ---------- Keypad PIN (tanpa keyboard HP) ----------
+  function pinPad({ title, sub, len = 6, check, onOk, forgot }) {
+    let v = '', locked = false;
+    const o = sheet(`<h3 class="${H3} text-center">${title}</h3>${sub ? `<p class="text-xs text-slate-400 font-bold text-center mb-3">${sub}</p>` : ''}<div class="flex justify-center gap-3 mb-2" data-dots>${Array.from({ length: len }, () => '<i class="w-3.5 h-3.5 rounded-full border-2 border-purple-300"></i>').join('')}</div><p data-err class="text-xs text-rose-500 font-bold text-center h-4 mb-2"></p><div data-keys class="grid grid-cols-3 gap-2.5 max-w-[16rem] mx-auto mb-3">${[1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, '⌫'].map(k => k === '' ? '<span></span>' : `<button type="button" data-k="${k}" class="h-14 rounded-2xl bg-slate-50 border border-purple-100 text-xl font-display font-bold text-slate-700 active:scale-95 active:bg-purple-100 transition">${k}</button>`).join('')}</div>${forgot ? '<button type="button" data-forgot class="w-full text-xs font-bold text-slate-400 mb-2">Forgot PIN?</button>' : ''}<button type="button" data-cancel class="${BTN2}">Cancel</button>`);
+    const paint = () => o.querySelectorAll('[data-dots] i').forEach((d, i) => { d.style.background = i < v.length ? '#7C5CFA' : ''; d.style.borderColor = i < v.length ? '#7C5CFA' : ''; });
+    const kd = e => { if (!document.body.contains(o)) return document.removeEventListener('keydown', kd); if (/^\d$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('⌫'); };
+    const close = () => { o.remove(); document.removeEventListener('keydown', kd); };
+    const press = async k => {
+      if (locked) return;
+      if (k === '⌫') v = v.slice(0, -1); else if (v.length < len) v += k;
+      o.querySelector('[data-err]').textContent = ''; paint();
+      if (v.length < len) return;
+      locked = true; const pin = v, r = await check(pin); locked = false;
+      if (r === true) { close(); onOk && onOk(pin); } else { v = ''; paint(); o.querySelector('[data-err]').textContent = r || 'Wrong PIN'; }
+    };
+    o.querySelector('[data-keys]').onclick = e => { const b = e.target.closest('[data-k]'); if (b) press(b.dataset.k); };
+    o.querySelector('[data-cancel]').onclick = close;
+    if (forgot) o.querySelector('[data-forgot]').onclick = () => { close(); forgot(); };
+    document.addEventListener('keydown', kd);
+  }
+
   // ---------- PIN orang tua ----------
   const hash = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('asah:' + s)))].map(b => b.toString(16).padStart(2, '0')).join('');
   let until = 0;
   function guard(cb, always) {
     if (!db().pinHash || (!always && Date.now() < until)) return cb();
-    const o = sheet(`<h3 class="${H3}">🔒 Parent PIN</h3><input id="pinIn" type="password" inputmode="numeric" maxlength="6" class="${INP} text-center text-xl tracking-widest mb-2" autofocus><p id="pinErr" class="text-xs text-rose-500 font-bold mb-2 hidden">Wrong PIN</p><button id="pinOk" class="${BTN}">Unlock</button><button id="pinForgot" class="w-full mt-2 text-xs font-bold text-slate-400">Forgot PIN?</button>`);
-    const go = async () => { if (await hash($('pinIn').value) === db().pinHash) { if (!always) until = Date.now() + 3e5; o.remove(); cb(); } else $('pinErr').classList.remove('hidden'); };
-    $('pinOk').onclick = go; $('pinIn').onkeydown = e => e.key === 'Enter' && go(); $('pinForgot').onclick = () => { o.remove(); forgotPin(cb); };
+    pinPad({ title: '🔒 Parent PIN', len: 6, forgot: () => forgotPin(cb),
+      check: async p => (await hash(p)) === db().pinHash || 'Wrong PIN',
+      onOk: () => { if (!always) until = Date.now() + 3e5; cb(); } });
   }
 
   // ---------- Jadwal mingguan ----------
@@ -3641,7 +3656,9 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
     guard(() => {
       const ex = db().schedules.find(x => x.id === id && x.date);
       const e = ex || { name: '', date: date || dkey(), start: '', end: '', note: '', pOnly: parentMode() };
-      const o = sheet(`<h3 class="${H3}">${ex ? 'Edit event' : 'New event'}</h3><input id="eNm" class="${INP} mb-2.5" placeholder="Event name (e.g. Parent-teacher meeting)" value="${esc(e.name)}"><label class="block text-[11px] font-extrabold text-slate-500 mb-2.5">Date<input id="eDt" type="date" class="${INP}" value="${e.date}"></label><div class="flex gap-2 mb-2.5"><label class="flex-1 text-[11px] font-extrabold text-slate-500">Start<input id="eSt" type="time" class="${INP}" value="${e.start || ''}"></label><label class="flex-1 text-[11px] font-extrabold text-slate-500">End<input id="eEn" type="time" class="${INP}" value="${e.end || ''}"></label></div><input id="eNote" class="${INP} mb-2.5" placeholder="Note (e.g. bring the invitation)" value="${esc(e.note || '')}">${parentMode() ? `<label class="flex items-center gap-2 text-sm font-bold text-slate-600 mb-2"><input id="eShow" type="checkbox" ${(e.pOnly || e.parent) ? '' : 'checked'}> 👧 Also show on child's schedule</label>` : ''}<label class="flex items-center gap-2 text-sm font-bold text-slate-600 mb-2"><input id="eRem" type="checkbox" ${e.remind ? 'checked' : ''}> 🔔 Remind me (from 3 days before)</label><button type="button" id="eCal" class="w-full py-2 mb-4 rounded-2xl bg-slate-50 border border-purple-100 text-xs font-extrabold text-slate-600">📅 Add to phone calendar</button><div class="space-y-2"><button id="eSave" class="${BTN}">Save</button>${ex ? `<button id="eDel" class="${DANGER}">Delete event</button>` : ''}<button id="eNo" class="${BTN2}">Cancel</button></div>`);
+      let color = (ex && ex.color) || 'amber';
+      const o = sheet(`<h3 class="${H3}">${ex ? 'Edit event' : 'New event'}</h3><input id="eNm" class="${INP} mb-2.5" placeholder="Event name (e.g. Parent-teacher meeting)" value="${esc(e.name)}"><label class="block text-[11px] font-extrabold text-slate-500 mb-2.5">Date<input id="eDt" type="date" class="${INP}" value="${e.date}"></label><div class="flex gap-2 mb-2.5"><label class="flex-1 text-[11px] font-extrabold text-slate-500">Start<input id="eSt" type="time" class="${INP}" value="${e.start || ''}"></label><label class="flex-1 text-[11px] font-extrabold text-slate-500">End<input id="eEn" type="time" class="${INP}" value="${e.end || ''}"></label></div><input id="eNote" class="${INP} mb-2.5" placeholder="Note (e.g. bring the invitation)" value="${esc(e.note || '')}"><p class="text-[11px] font-extrabold text-slate-500 mb-1.5">Colour</p>${swatches('eCols', color)}${parentMode() ? `<label class="flex items-center gap-2 text-sm font-bold text-slate-600 mb-2"><input id="eShow" type="checkbox" ${(e.pOnly || e.parent) ? '' : 'checked'}> 👧 Also show on child's schedule</label>` : ''}<label class="flex items-center gap-2 text-sm font-bold text-slate-600 mb-2"><input id="eRem" type="checkbox" ${e.remind ? 'checked' : ''}> 🔔 Remind me (from 3 days before)</label><button type="button" id="eCal" class="w-full py-2 mb-4 rounded-2xl bg-slate-50 border border-purple-100 text-xs font-extrabold text-slate-600">📅 Add to phone calendar</button><div class="space-y-2"><button id="eSave" class="${BTN}">Save</button>${ex ? `<button id="eDel" class="${DANGER}">Delete event</button>` : ''}<button id="eNo" class="${BTN2}">Cancel</button></div>`);
+      bindSwatches($('eCols'), c => color = c);
       $('eNo').onclick = () => o.remove();
       $('eCal').onclick = () => {
         const date = $('eDt').value; if (!date) return A.toast('Pick a date first');
@@ -3656,7 +3673,7 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
         const name = $('eNm').value.trim(), date = $('eDt').value;
         if (!name || !date) return A.toast('Enter a name and date');
         const pOnly = parentMode() ? !$('eShow').checked : !!(e.pOnly || e.parent);
-        const v = { name, date, start: $('eSt').value, end: $('eEn').value, note: $('eNote').value.trim(), parent: pOnly, remind: $('eRem').checked, pOnly, days: [] };
+        const v = { name, date, start: $('eSt').value, end: $('eEn').value, note: $('eNote').value.trim(), parent: pOnly, remind: $('eRem').checked, color, pOnly, days: [] };
         v.time = v.start || '00:00';
         ex ? Object.assign(ex, v) : db().schedules.push({ id: 'e' + Date.now().toString(36), ...v });
         A.save(); A.renderAll(); o.remove(); A.toast('✅ Event saved');
@@ -3764,10 +3781,16 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
   }
   function pinSheet(onDone) {
     const has = !!db().pinHash;
-    const o = sheet(`<h3 class="${H3}">Parent PIN</h3><p class="text-xs text-slate-400 font-bold mb-3">The PIN locks schedule edits, mission edits, backup and reset, and it also works as a master key for Hidden diary entries. It also unlocks Parent mode. Ticking missions and playing games stay open.</p><input id="pNew" type="password" inputmode="numeric" maxlength="6" placeholder="6 digits" class="${INP} text-center text-xl tracking-widest mb-3"><div class="space-y-2"><button id="pSave" class="${BTN}">Save PIN</button>${has ? `<button id="pDel" class="${DANGER}">Remove PIN</button>` : ''}<button id="pNo" class="${BTN2}">Cancel</button></div>`);
+    const create = () => {
+      let first = '';
+      const again = () => pinPad({ title: 'Repeat your PIN', len: 6, check: async p => p === first || 'PINs do not match', onOk: async p => { db().pinHash = await hash(p); A.save(); A.toast('🔒 PIN saved'); onDone && onDone(); } });
+      pinPad({ title: has ? 'New parent PIN' : 'Create parent PIN', sub: 'Choose 6 digits. Locks Parent mode, edits, backup & reset, and also opens hidden diary entries.', len: 6, check: async p => { first = p; return true; }, onOk: again });
+    };
+    if (!has) return create();
+    const o = sheet(`<h3 class="${H3}">Parent PIN</h3><div class="space-y-2"><button id="pCh" class="${BTN}">Change PIN</button><button id="pDel" class="${DANGER}">Remove PIN</button><button id="pNo" class="${BTN2}">Cancel</button></div>`);
     $('pNo').onclick = () => o.remove();
-    $('pSave').onclick = async () => { const v = $('pNew').value; if (!/^\d{6}$/.test(v)) return A.toast('PIN must be 6 digits'); db().pinHash = await hash(v); A.save(); o.remove(); A.toast('🔒 PIN saved'); onDone && onDone(); };
-    if (has) $('pDel').onclick = () => { delete db().pinHash; A.save(); o.remove(); A.toast('PIN removed'); };
+    $('pCh').onclick = () => { o.remove(); create(); };
+    $('pDel').onclick = () => { delete db().pinHash; A.save(); o.remove(); A.toast('PIN removed'); };
   }
   function confirmReset(kind) {
     const all = kind === 'all';
@@ -3899,14 +3922,19 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
   const daysFromNow = k => Math.round((new Date(k + 'T00:00:00') - new Date(dkey() + 'T00:00:00')) / 864e5);
   const whenLabel = n => n < 0 ? `overdue ${-n}d` : n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`;
   function reminderData() {
-    const due = [], todo = [];
-    db().schedules.forEach(e => { if (!e.date || !e.remind || !vis(e)) return; const n = daysFromNow(e.date); if (n >= 0 && n <= 3) due.push({ n, text: (e.parent ? '👨‍👩‍👧 ' : '') + e.name + (e.start ? ' ' + e.start : ''), go: parentMode() ? 'p-cal' : 'schedule' }); });
+    const due = [], todo = [], ptodo = [], pm = parentMode();
+    db().schedules.forEach(e => { if (!e.date || !e.remind || !vis(e)) return; const n = daysFromNow(e.date); if (n >= 0 && n <= 3) due.push({ n, text: (pm && (e.pOnly || e.parent) ? '🔒 ' : '') + e.name + (e.start ? ' ' + e.start : ''), go: pm ? 'p-cal' : 'schedule' }); });
     (db().school || []).forEach(a => {
       if (!a.remind || a.done) return;
       const text = `${a.program}${a.no ? ' #' + a.no : ''} ${a.name}`;
       if (a.due) { const n = daysFromNow(a.due); if (n <= 3) due.push({ n, text, go: 'school' }); } else todo.push(text);
     });
-    return { due: due.sort((a, b) => a.n - b.n), todo };
+    if (pm) (db().parent?.todos || []).forEach(x => {
+      if (x.done) return;
+      if (x.date) { const n = daysFromNow(x.date); if (n <= 3) due.push({ n, text: '📝 ' + x.text, go: 'p-todo' }); }
+      else if (x.prio) ptodo.push(x.text);
+    });
+    return { due: due.sort((a, b) => a.n - b.n), todo, ptodo };
   }
   function makeBubble(id, icon, title, body, go) {
     const el = document.createElement('div');
@@ -3929,22 +3957,27 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
   function showReminders() {
     if (!rmBox) { rmBox = document.createElement('div'); rmBox.id = 'rmBubbles'; document.body.appendChild(rmBox); }
     rmBox.innerHTML = '';
-    const { due, todo } = reminderData();
-    if (due.length && !dismissed.has('due')) {
+    const pre = parentMode() ? 'p:' : '';
+    const { due, todo, ptodo } = reminderData();
+    if (due.length && !dismissed.has(pre + 'due')) {
       const lines = due.slice(0, 3).map(d => `<p class="${d.n < 0 ? 'text-rose-600' : ''}">• ${d.n < 0 ? '⚠️ ' : ''}${esc(d.text)} <span class="text-slate-400">(${whenLabel(d.n)})</span></p>`).join('');
       const more = due.length > 3 ? `<p class="text-slate-400">+${due.length - 3} more</p>` : '';
-      rmBox.appendChild(makeBubble('due', '⏰', 'Coming up', lines + more, due[0].go));
+      rmBox.appendChild(makeBubble(pre + 'due', '⏰', 'Coming up', lines + more, due[0].go));
     }
-    if (todo.length && !dismissed.has('todo')) {
+    if (ptodo.length && !dismissed.has('p:ptodo')) {
+      const n = ptodo.length, names = ptodo.slice(0, 2).map(esc).join(', ');
+      rmBox.appendChild(makeBubble('p:ptodo', '📝', 'Your to-do', `${n} important ${n === 1 ? 'to-do' : 'to-dos'}: ${names}${n > 2 ? ` and ${n - 2} more` : ''}.`, 'p-todo'));
+    }
+    if (todo.length && !dismissed.has(pre + 'todo')) {
       const n = todo.length, names = todo.slice(0, 2).map(esc).join(', ');
-      const text = `You have ${n} school ${n === 1 ? 'activity' : 'activities'} to work on: ${names}${n > 2 ? ` and ${n - 2} more` : ''}.`;
-      rmBox.appendChild(makeBubble('todo', '📚', 'Don’t forget', text, 'school'));
+      const text = `${pre ? 'Child has' : 'You have'} ${n} school ${n === 1 ? 'activity' : 'activities'} to work on: ${names}${n > 2 ? ` and ${n - 2} more` : ''}.`;
+      rmBox.appendChild(makeBubble(pre + 'todo', '📚', 'Don’t forget', text, 'school'));
     }
   }
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-sch-remind]'); if (!b) return;
     const a = (db().school || []).find(x => x.id === b.dataset.schRemind); if (!a) return;
-    a.remind = !a.remind; dismissed.delete('due'); dismissed.delete('todo');
+    a.remind = !a.remind; ['due', 'todo', 'p:due', 'p:todo'].forEach(k => dismissed.delete(k));
     A.save(); A.renderAll(); A.toast(a.remind ? '🔔 Reminder on' : '🔕 Reminder off');
   });
   document.addEventListener('visibilitychange', () => {
@@ -4040,8 +4073,12 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
       delete db().pinHash; A.save(); o.remove(); A.toast('PIN reset. Set a new one.'); pinSheet(after);
     };
   }
-  function enterParent() { document.body.classList.add('parent-mode'); until = Date.now() + 6e5; A.go('p-home'); renderParent(); inject(); showReminders(); }
-  function exitParent() { document.body.classList.remove('parent-mode'); until = 0; A.go('home'); A.renderAll(); showReminders(); }
+  const PKEY = 'asah_parent_ts', PMAX = 30 * 60 * 1000;
+  const touchParent = () => { try { localStorage.setItem(PKEY, String(Date.now())); } catch (e) {} };
+  function enterParent() { document.body.classList.add('parent-mode'); until = Date.now() + 6e5; touchParent(); ['p:due', 'p:todo', 'p:ptodo'].forEach(k => dismissed.delete(k)); A.go('p-home'); renderParent(); inject(); showReminders(); }
+  function exitParent() { document.body.classList.remove('parent-mode'); until = 0; try { localStorage.removeItem(PKEY); } catch (e) {} ['due', 'todo'].forEach(k => dismissed.delete(k)); A.go('home'); A.renderAll(); showReminders(); }
+  document.addEventListener('pointerdown', () => { if (parentMode()) touchParent(); }, true);
+  setInterval(() => { if (parentMode() && !document.hidden) touchParent(); }, 30000);
   function switchMode() {
     $('closeDrawerBtn')?.click();
     if (parentMode()) return exitParent();
@@ -4051,15 +4088,42 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
   document.addEventListener('visibilitychange', () => { if (!document.hidden && parentMode() && hiddenAt && Date.now() - hiddenAt > 6e5) exitParent(); });
   document.addEventListener('click', e => { if (e.target.closest('[data-switch-child]')) exitParent(); });
 
+  // ---------- Profil orang tua ----------
+  const PP = () => (db().parentProfile ??= { name: 'Parent', avatar: 'owl' });
+  const pName = () => (PP().name || 'Parent').trim() || 'Parent';
+  const AVP = {
+    owl: ['Wise Owl', '<circle cx="32" cy="32" r="32" fill="#DDD6FE"/><path d="M16 26 14 11 27 19zM48 26 50 11 37 19z" fill="#A0714F"/><ellipse cx="32" cy="38" rx="17" ry="19" fill="#A0714F"/><ellipse cx="32" cy="43" rx="10" ry="12" fill="#F3D9B1"/><circle cx="25" cy="32" r="7" fill="#fff"/><circle cx="39" cy="32" r="7" fill="#fff"/><circle cx="25" cy="32" r="3.2" fill="#2B2640"/><circle cx="39" cy="32" r="3.2" fill="#2B2640"/><path d="M29.5 37h5L32 42z" fill="#F59E0B"/>'],
+    fox: ['Clever Fox', '<circle cx="32" cy="32" r="32" fill="#FED7AA"/><path d="M9 32 15 8l13 12q4-1 8 0L49 8l6 24q0 22-23 25Q9 54 9 32z" fill="#F97316"/><path d="M11 36q11 5 21 17 10-12 21-17-2 17-21 21-19-4-21-21z" fill="#fff"/><circle cx="23" cy="32" r="3" fill="#2B2640"/><circle cx="41" cy="32" r="3" fill="#2B2640"/><ellipse cx="32" cy="46" rx="3.5" ry="2.6" fill="#2B2640"/>'],
+    panda: ['Chill Panda', '<circle cx="32" cy="32" r="32" fill="#BBF7D0"/><circle cx="15" cy="15" r="8" fill="#1F2937"/><circle cx="49" cy="15" r="8" fill="#1F2937"/><circle cx="32" cy="35" r="22" fill="#fff"/><ellipse cx="23" cy="33" rx="5.5" ry="7.5" fill="#1F2937" transform="rotate(20 23 33)"/><ellipse cx="41" cy="33" rx="5.5" ry="7.5" fill="#1F2937" transform="rotate(-20 41 33)"/><circle cx="24" cy="32" r="2.2" fill="#fff"/><circle cx="40" cy="32" r="2.2" fill="#fff"/><ellipse cx="32" cy="43" rx="3.6" ry="2.6" fill="#1F2937"/><path d="M27 48q5 4 10 0" stroke="#1F2937" stroke-width="2" fill="none" stroke-linecap="round"/>'],
+    bear: ['Cozy Bear', '<circle cx="32" cy="32" r="32" fill="#FDE68A"/><circle cx="15" cy="16" r="8" fill="#92400E"/><circle cx="49" cy="16" r="8" fill="#92400E"/><circle cx="15" cy="16" r="4" fill="#FCD9A8"/><circle cx="49" cy="16" r="4" fill="#FCD9A8"/><circle cx="32" cy="35" r="22" fill="#B45309"/><ellipse cx="32" cy="43" rx="10" ry="8" fill="#FCD9A8"/><circle cx="24" cy="31" r="2.6" fill="#2B2640"/><circle cx="40" cy="31" r="2.6" fill="#2B2640"/><ellipse cx="32" cy="40" rx="3.2" ry="2.3" fill="#2B2640"/><path d="M28 46q4 3 8 0" stroke="#2B2640" stroke-width="2" fill="none" stroke-linecap="round"/>'],
+    robot: ['Robo', '<circle cx="32" cy="32" r="32" fill="#BAE6FD"/><path d="M32 8v8" stroke="#475569" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="7" r="3.5" fill="#F43F5E"/><rect x="7" y="27" width="6" height="11" rx="3" fill="#64748B"/><rect x="51" y="27" width="6" height="11" rx="3" fill="#64748B"/><rect x="12" y="15" width="40" height="34" rx="11" fill="#94A3B8"/><rect x="17" y="23" width="30" height="14" rx="7" fill="#1E293B"/><circle cx="26" cy="30" r="3.2" fill="#38BDF8"/><circle cx="38" cy="30" r="3.2" fill="#38BDF8"/><rect x="24" y="41" width="16" height="4" rx="2" fill="#E2E8F0"/><rect x="18" y="53" width="28" height="14" rx="6" fill="#64748B"/>'],
+    lion: ['Brave Lion', '<circle cx="32" cy="32" r="32" fill="#FEF3C7"/><circle cx="32" cy="33" r="27" fill="#F59E0B"/><circle cx="32" cy="35" r="18" fill="#FCD34D"/><circle cx="25" cy="32" r="2.6" fill="#2B2640"/><circle cx="39" cy="32" r="2.6" fill="#2B2640"/><path d="M28.5 39h7L32 43.5z" fill="#92400E"/><path d="M32 43.5q-4 5-9 1.5M32 43.5q4 5 9 1.5" stroke="#92400E" stroke-width="2" fill="none" stroke-linecap="round"/>']
+  };
+  const avatarSvg = k => `<svg viewBox="0 0 64 64" class="w-full h-full block">${(AVP[k] || AVP.owl)[1]}</svg>`;
+  function parentProfileSheet() {
+    let av = AVP[PP().avatar] ? PP().avatar : 'owl';
+    const o = sheet(`<h3 class="${H3}">Your parent profile</h3><label class="block text-[11px] font-extrabold text-slate-500 mb-1">Name</label><input id="ppName" maxlength="20" class="${INP} mb-3" placeholder="Mama, Papa, ..." value="${esc(pName())}"><p class="text-[11px] font-extrabold text-slate-500 mb-2">Pick your avatar</p><div id="ppAv" class="grid grid-cols-3 gap-2.5 mb-4">${Object.entries(AVP).map(([k, v]) => `<button type="button" data-av="${k}" class="p-2 rounded-2xl border-2 flex flex-col items-center gap-1 ${k === av ? 'border-teal-500 bg-teal-50' : 'border-slate-100 bg-slate-50'}"><span class="w-14 h-14 rounded-full overflow-hidden block">${avatarSvg(k)}</span><span class="text-[10px] font-extrabold text-slate-600">${v[0]}</span></button>`).join('')}</div><div class="space-y-2"><button id="ppSave" class="${BTN}">Save</button><button id="ppNo" class="${BTN2}">Cancel</button></div>`);
+    $('ppAv').onclick = e => {
+      const b = e.target.closest('[data-av]'); if (!b) return; av = b.dataset.av;
+      o.querySelectorAll('#ppAv button').forEach(x => { const on = x === b; x.classList.toggle('border-teal-500', on); x.classList.toggle('bg-teal-50', on); x.classList.toggle('border-slate-100', !on); x.classList.toggle('bg-slate-50', !on); });
+    };
+    $('ppNo').onclick = () => o.remove();
+    $('ppSave').onclick = () => {
+      const name = $('ppName').value.trim(); if (!name) return A.toast('Enter a name');
+      db().parentProfile = { name, avatar: av }; A.save(); A.renderAll(); o.remove(); A.toast('✨ Profile saved');
+    };
+  }
+
   const PT = () => (db().parent ??= { todos: [], shop: [] });
   let pTab = 'todo', pcMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1), pcSel = dkey(), pcMap = {}, pcView = 'month';
   const hdr = (title, right) => `<div class="flex items-center justify-between mb-4"><button data-pmenu aria-label="Menu" class="w-11 h-11 rounded-2xl bg-white shadow-sm border border-purple-100 flex items-center justify-center text-slate-700 text-lg">☰</button><h2 class="font-display font-bold text-lg text-slate-800">${title}</h2>${right || '<span class="w-11"></span>'}</div>`;
   const dayItems = k => {
     const out = [], hol = holidayOn(k);
-    if (hol) out.push({ icon: '🏖️', text: hol.name, sub: 'Holiday', go: () => editHoliday(hol.id) });
-    else itemsOn(dow(new Date(k + 'T00:00:00'))).forEach(e => out.push({ icon: '🔁', text: e.name, sub: (e.start || '') + (e.end ? '–' + e.end : ''), t: e.start || '', go: () => A.go('schedule') }));
-    eventsOn(k).forEach(e => out.push({ icon: (e.pOnly || e.parent) ? '🔒' : '📌', text: e.name + (e.remind ? ' 🔔' : ''), sub: e.start || 'All day', t: e.start || '', go: () => editEvent(e.id) }));
-    (db().school || []).filter(a => a.due === k).forEach(a => out.push({ icon: a.done ? '✅' : '📚', text: `${a.program}${a.no ? ' #' + a.no : ''} ${a.name}`, sub: a.done ? 'Done' : 'Deadline', t: '99', go: () => A.go('school') }));
+    if (hol) out.push({ icon: '🏖️', text: hol.name, sub: 'Holiday', col: 'emerald', r: 1, go: () => editHoliday(hol.id) });
+    else itemsOn(dow(new Date(k + 'T00:00:00'))).forEach(e => out.push({ icon: '🔁', text: e.name, sub: (e.start || '') + (e.end ? '–' + e.end : ''), t: e.start || '', col: 'indigo', r: 1, go: () => A.go('schedule') }));
+    eventsOn(k).forEach(e => out.push({ icon: (e.pOnly || e.parent) ? '🔒' : '📌', text: e.name + (e.remind ? ' 🔔' : ''), sub: e.start || 'All day', t: e.start || '', col: e.color || 'amber', go: () => editEvent(e.id) }));
+    (db().school || []).filter(a => a.due === k).forEach(a => out.push({ icon: a.done ? '✅' : '📚', text: `${a.program}${a.no ? ' #' + a.no : ''} ${a.name}`, sub: a.done ? 'Done' : 'Deadline', t: '99', col: 'rose', go: () => A.go('school') }));
+    PT().todos.filter(x => x.date === k).forEach(x => out.push({ icon: x.done ? '✅' : '📝', text: x.text, sub: x.done ? 'Done' : 'To-do', t: '98', col: x.color || 'teal', go: () => itemSheet(x.id, 'todos') }));
     return out.sort((a, b) => (a.t || '00').localeCompare(b.t || '00'));
   };
   function renderParentHome() {
@@ -4073,30 +4137,42 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
     (db().school || []).filter(a => !a.done && a.due && daysFromNow(a.due) <= 3).sort((a, b) => a.due.localeCompare(b.due)).forEach(a => attn.push({ icon: daysFromNow(a.due) < 0 ? '⚠️' : '📚', text: `${a.program}${a.no ? ' #' + a.no : ''} ${a.name}`, sub: whenLabel(daysFromNow(a.due)), go: 'school' }));
     const unsigned = db().lensa.filter(x => !x.signed).length;
     if (unsigned) attn.push({ icon: '✍️', text: `${unsigned} Lensa Aksara ${unsigned === 1 ? 'entry needs' : 'entries need'} your signature`, sub: '', go: 'insights' });
-    PT().todos.filter(x => !x.done && x.prio).slice(0, 2).forEach(x => attn.push({ icon: '🔴', text: x.text, sub: 'To-Do', go: 'p-todo' }));
+    PT().todos.filter(x => !x.done && (x.prio || (x.date && daysFromNow(x.date) <= 3))).sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999')).slice(0, 3).forEach(x => attn.push({ icon: x.date && daysFromNow(x.date) < 0 ? '⚠️' : '📝', text: x.text, sub: x.date ? whenLabel(daysFromNow(x.date)) : 'To-Do', go: 'p-todo' }));
     const next = dayItems(k).filter(x => !x.t || x.t === '99' || toMin(x.t) >= nm).slice(0, 2);
     const row = (x, i) => `<button data-pgo="${x.go}" class="w-full text-left flex items-center gap-2.5 rounded-2xl px-3 py-2 bg-slate-50 border border-purple-100 mb-1.5 active:scale-95 transition"><span class="text-lg">${x.icon}</span><span class="flex-1 min-w-0 truncate text-sm font-bold text-slate-700">${esc(x.text)}</span><span class="text-[11px] font-extrabold text-slate-400 shrink-0">${esc(x.sub || '')}</span></button>`;
-    m.innerHTML = `<div class="flex items-center justify-between mb-4"><button data-pmenu aria-label="Menu" class="w-11 h-11 rounded-2xl bg-white shadow-sm border border-purple-100 flex items-center justify-center text-slate-700 text-lg">☰</button><span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">ASAH Parent</span><button data-switch-child class="flex items-center gap-1.5 bg-purple-100 text-purple-700 px-3 py-2 rounded-full text-xs font-extrabold active:scale-95 transition">🧒 Child</button></div>
-      <div class="rounded-[28px] p-5 text-white bg-gradient-to-br from-teal-500 to-cyan-600 mb-5"><p class="text-[11px] font-extrabold uppercase tracking-wider opacity-80">${longDay(k)}</p><h1 class="font-display font-bold text-2xl leading-tight mb-3">${hi}!</h1><p class="text-xs font-bold opacity-90 mb-2">${esc(A.userName())}’s snapshot</p><div class="grid grid-cols-3 gap-2 text-center"><div class="rounded-2xl bg-white/20 py-2"><p class="font-display font-bold text-lg">${total}⭐</p><p class="text-[10px] font-bold opacity-90">${esc(lv[0])}</p></div><div class="rounded-2xl bg-white/20 py-2"><p class="font-display font-bold text-lg">${mc}/${A.missions.length}</p><p class="text-[10px] font-bold opacity-90">Missions</p></div><div class="rounded-2xl bg-white/20 py-2"><p class="font-display font-bold text-lg">${todayDiary ? moodEmoji(todayDiary.mood) : '—'}</p><p class="text-[10px] font-bold opacity-90">Mood today</p></div></div></div>
+    m.innerHTML = `<div class="flex items-center justify-between mb-4"><button data-pmenu aria-label="Menu" class="w-11 h-11 rounded-2xl bg-white shadow-sm border border-purple-100 flex items-center justify-center text-slate-700 text-lg">☰</button><button data-pprofile class="flex items-center gap-2 bg-white border border-purple-100 shadow-sm pl-1 pr-3 py-1 rounded-full active:scale-95 transition"><span class="w-8 h-8 rounded-full overflow-hidden block">${avatarSvg(PP().avatar)}</span><span class="text-xs font-extrabold text-slate-700 max-w-[7rem] truncate">${esc(pName())}</span><span class="text-[10px]">✏️</span></button><button data-switch-child class="flex items-center gap-1.5 bg-purple-100 text-purple-700 px-3 py-2 rounded-full text-xs font-extrabold active:scale-95 transition">🧒 Child</button></div>
+      <div class="rounded-[28px] p-5 text-white bg-gradient-to-br from-teal-500 to-cyan-600 mb-5"><p class="text-[11px] font-extrabold uppercase tracking-wider opacity-80">${longDay(k)}</p><h1 class="font-display font-bold text-2xl leading-tight mb-3">${hi}, ${esc(pName())}!</h1><p class="text-xs font-bold opacity-90 mb-2">${esc(A.userName())}’s snapshot</p><div class="grid grid-cols-3 gap-2 text-center"><div class="rounded-2xl bg-white/20 py-2"><p class="font-display font-bold text-lg">${total}⭐</p><p class="text-[10px] font-bold opacity-90">${esc(lv[0])}</p></div><div class="rounded-2xl bg-white/20 py-2"><p class="font-display font-bold text-lg">${mc}/${A.missions.length}</p><p class="text-[10px] font-bold opacity-90">Missions</p></div><div class="rounded-2xl bg-white/20 py-2"><p class="font-display font-bold text-lg">${todayDiary ? moodEmoji(todayDiary.mood) : '—'}</p><p class="text-[10px] font-bold opacity-90">Mood today</p></div></div></div>
       <div class="soft-card p-4 mb-4"><p class="text-xs font-extrabold text-slate-500 mb-2">🔔 Needs attention</p>${attn.length ? attn.slice(0, 5).map(row).join('') : '<p class="text-xs text-slate-400 font-bold px-1 py-1">All clear ✨</p>'}</div>
       <div class="soft-card p-4 mb-4"><div class="flex items-center justify-between mb-2"><p class="text-xs font-extrabold text-slate-500">⏭️ Next up today</p><button data-pgo="p-cal" class="text-[11px] font-extrabold text-purple-600">See all →</button></div>${next.length ? next.map(row).join('') : '<p class="text-xs text-slate-400 font-bold px-1 py-1">Nothing else today 🎉</p>'}</div>`;
   }
   function renderParentTodo() {
     const m = $('pTodoMount'); if (!m) return;
     const key = pTab === 'todo' ? 'todos' : 'shop', list = PT()[key];
-    const open = list.filter(x => !x.done).sort((a, b) => (b.prio || 0) - (a.prio || 0)), done = list.filter(x => x.done);
-    const row = x => `<div class="soft-card p-3 flex items-center gap-3 ${x.done ? 'opacity-60' : ''}"><button data-pck="${x.id}" aria-label="Done" class="w-6 h-6 rounded-full border-2 text-xs flex items-center justify-center shrink-0 ${x.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300'}">${x.done ? '✓' : ''}</button><button data-ped="${x.id}" class="flex-1 min-w-0 text-left text-sm font-bold text-slate-800 break-words ${x.done ? 'line-through' : ''}">${esc(x.text)}</button>${x.prio ? '<span class="text-xs">🔴</span>' : ''}</div>`;
+    const open = list.filter(x => !x.done).sort((a, b) => (b.prio || 0) - (a.prio || 0) || (a.date || '9999').localeCompare(b.date || '9999')), done = list.filter(x => x.done);
+    const row = x => { const od = !x.done && x.date && daysFromNow(x.date) < 0; return `<div class="soft-card p-3 flex items-center gap-3 ${x.done ? 'opacity-60' : ''}" ${x.date ? `style="border-left:4px solid ${colHex(x.color || 'teal')}"` : ''}><button data-pck="${x.id}" aria-label="Done" class="w-6 h-6 rounded-full border-2 text-xs flex items-center justify-center shrink-0 ${x.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300'}">${x.done ? '✓' : ''}</button><button data-ped="${x.id}" class="flex-1 min-w-0 text-left"><span class="block text-sm font-bold text-slate-800 break-words ${x.done ? 'line-through' : ''}">${esc(x.text)}</span>${x.note ? `<span class="block text-[11px] text-slate-400 font-bold line-clamp-2">${esc(x.note)}</span>` : ''}${x.date ? `<span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold ${od ? 'bg-rose-50 text-rose-600' : 'bg-slate-100 text-slate-500'}">📅 ${fmt(x.date)}</span>` : ''}</button>${x.prio ? '<span class="text-xs">🔴</span>' : ''}</div>`; };
     const tabs = [['todo', '✅ To-Do'], ['shop', '🛒 Shopping']].map(([k, t]) => `<button data-ptab="${k}" class="flex-1 py-2 rounded-xl text-xs font-extrabold ${pTab === k ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500'}">${t}</button>`).join('');
-    m.innerHTML = hdr('To-Do & Lists') + `<div class="flex gap-1.5 p-1 rounded-2xl bg-slate-100 mb-3">${tabs}</div><div class="flex gap-2 mb-3"><input id="pAdd" class="${INP}" placeholder="${pTab === 'todo' ? 'Add a to-do…' : 'Add an item…'}"><button data-padd class="px-4 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-extrabold text-sm">Add</button></div><div class="space-y-2">${open.map(row).join('') || '<div class="soft-card p-5 text-center text-xs text-slate-400 font-bold">Nothing here yet ✨</div>'}</div>${done.length ? `<div class="flex items-center justify-between mt-4 mb-2"><p class="text-xs font-extrabold text-slate-500">Done (${done.length})</p><button data-pclear class="text-[11px] font-extrabold text-rose-500">Clear done</button></div><div class="space-y-2">${done.map(row).join('')}</div>` : ''}`;
+    m.innerHTML = hdr('To-Do & Lists') + `<div class="flex gap-1.5 p-1 rounded-2xl bg-slate-100 mb-3">${tabs}</div><div class="flex gap-2 mb-1.5"><input id="pAdd" class="${INP}" placeholder="${pTab === 'todo' ? 'Add a to-do…' : 'Add an item…'}"><button data-padd class="px-4 rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-extrabold text-sm">Add</button></div><button data-pnew class="text-[11px] font-extrabold text-purple-600 mb-3 px-1">+ Add with ${pTab === 'todo' ? 'notes & calendar date' : 'notes'} →</button><div class="space-y-2">${open.map(row).join('') || '<div class="soft-card p-5 text-center text-xs text-slate-400 font-bold">Nothing here yet ✨</div>'}</div>${done.length ? `<div class="flex items-center justify-between mt-4 mb-2"><p class="text-xs font-extrabold text-slate-500">Done (${done.length})</p><button data-pclear class="text-[11px] font-extrabold text-rose-500">Clear done</button></div><div class="space-y-2">${done.map(row).join('')}</div>` : ''}`;
   }
-  function itemSheet(id) {
-    const key = pTab === 'todo' ? 'todos' : 'shop', ex = PT()[key].find(x => x.id === id); if (!ex) return;
-    let prio = ex.prio || 0;
-    const o = sheet(`<h3 class="${H3}">Edit item</h3><input id="iTx" class="${INP} mb-2.5" value="${esc(ex.text)}">${pTab === 'todo' ? `<div id="iPr" class="flex gap-2 mb-4"><button type="button" data-p="0" class="flex-1 py-2.5 rounded-2xl text-sm font-extrabold ${prio ? OFF.join(' ') : ON.join(' ')}">Normal</button><button type="button" data-p="1" class="flex-1 py-2.5 rounded-2xl text-sm font-extrabold ${prio ? ON.join(' ') : OFF.join(' ')}">🔴 High</button></div>` : '<div class="mb-4"></div>'}<div class="space-y-2"><button id="iSave" class="${BTN}">Save</button><button id="iDel" class="${DANGER}">Delete</button><button id="iNo" class="${BTN2}">Cancel</button></div>`);
-    if ($('iPr')) $('iPr').onclick = e => { const b = e.target.closest('[data-p]'); if (!b) return; prio = +b.dataset.p; o.querySelectorAll('#iPr button').forEach(x => { const on = x === b; ON.forEach(c => x.classList.toggle(c, on)); OFF.forEach(c => x.classList.toggle(c, !on)); }); };
+  function itemSheet(id, key, title0) {
+    key = key || (pTab === 'todo' ? 'todos' : 'shop');
+    const list = PT()[key], ex = id ? list.find(x => x.id === id) : null;
+    if (id && !ex) return;
+    const isTodo = key === 'todos', e = ex || { text: title0 || '', note: '', date: '', color: 'teal', prio: 0 };
+    let prio = e.prio || 0, color = e.color || 'teal';
+    const o = sheet(`<h3 class="${H3}">${ex ? 'Edit' : 'New'} ${isTodo ? 'to-do' : 'item'}</h3><input id="iTx" class="${INP} mb-2.5" placeholder="Title" value="${esc(e.text)}"><textarea id="iNote" rows="3" class="${INP} mb-2.5" placeholder="Notes (optional)">${esc(e.note || '')}</textarea>${isTodo ? `<label class="block text-[11px] font-extrabold text-slate-500 mb-3">Put on my calendar (optional)<div class="flex gap-2 mt-1"><input id="iDt" type="date" class="${INP}" value="${e.date || ''}"><button type="button" id="iDtX" class="px-3 rounded-2xl bg-slate-100 text-slate-500 text-xs font-extrabold shrink-0">Clear</button></div></label><p class="text-[11px] font-extrabold text-slate-500 mb-1.5">Calendar colour</p>${swatches('iCols', color)}<div id="iPr" class="flex gap-2 mb-4"><button type="button" data-p="0" class="flex-1 py-2.5 rounded-2xl text-sm font-extrabold ${prio ? OFF.join(' ') : ON.join(' ')}">Normal</button><button type="button" data-p="1" class="flex-1 py-2.5 rounded-2xl text-sm font-extrabold ${prio ? ON.join(' ') : OFF.join(' ')}">🔴 High</button></div>` : '<div class="mb-2"></div>'}<div class="space-y-2"><button id="iSave" class="${BTN}">Save</button>${ex ? `<button id="iDel" class="${DANGER}">Delete</button>` : ''}<button id="iNo" class="${BTN2}">Cancel</button></div>`);
+    if (isTodo) {
+      bindSwatches($('iCols'), c => color = c);
+      $('iDtX').onclick = () => $('iDt').value = '';
+      $('iPr').onclick = ev => { const b = ev.target.closest('[data-p]'); if (!b) return; prio = +b.dataset.p; o.querySelectorAll('#iPr button').forEach(x => { const on = x === b; ON.forEach(c => x.classList.toggle(c, on)); OFF.forEach(c => x.classList.toggle(c, !on)); }); };
+    }
     $('iNo').onclick = () => o.remove();
-    $('iSave').onclick = () => { const t = $('iTx').value.trim(); if (!t) return A.toast('Write something first'); ex.text = t; ex.prio = prio; A.save(); A.renderAll(); o.remove(); };
-    $('iDel').onclick = () => askDel(`Delete “${esc(ex.text)}”?`, () => { const l = PT()[key]; l.splice(l.indexOf(ex), 1); A.save(); A.renderAll(); o.remove(); });
+    $('iSave').onclick = () => {
+      const t = $('iTx').value.trim(); if (!t) return A.toast('Write a title first');
+      const v = { text: t, note: $('iNote').value.trim(), ...(isTodo ? { prio, color, date: $('iDt').value } : {}) };
+      ex ? Object.assign(ex, v) : list.push({ id: 'p' + Date.now().toString(36), done: false, ...v });
+      A.save(); A.renderAll(); o.remove(); if (isTodo && v.date) A.toast('📅 On your calendar');
+    };
+    if (ex) $('iDel').onclick = () => askDel(`Delete “${esc(ex.text)}”?`, () => { list.splice(list.indexOf(ex), 1); A.save(); A.renderAll(); o.remove(); });
   }
   const addK = (k, n) => dkey(addDays(new Date(k + 'T12:00:00'), n));
   function renderParentCal() {
@@ -4104,40 +4180,35 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
     const today = dkey();
     pcMap = {};
     const items = k => (pcMap[k] ??= dayItems(k));
-    const itemBtn = (k, x, i) => `<button data-pi="${k}|${i}" class="w-full text-left flex items-center gap-2.5 rounded-2xl px-3 py-2 bg-slate-50 border border-purple-100 mb-1.5 active:scale-95 transition"><span class="text-lg">${x.icon}</span><span class="flex-1 min-w-0 truncate text-sm font-bold text-slate-700">${esc(x.text)}</span><span class="text-[11px] font-extrabold text-slate-400 shrink-0">${esc(x.sub || '')}</span></button>`;
-    const empty = '<p class="text-[11px] text-slate-400 font-bold px-1 py-1">Nothing planned.</p>';
-    let title, body;
+    const rowBtn = (k, x, i) => { const c = colHex(x.col); return `<button data-pi="${k}|${i}" class="w-full text-left flex items-center gap-2.5 rounded-2xl px-3 py-2 mb-1.5 active:scale-95 transition" style="background:${c}1A;border-left:4px solid ${c}"><span class="text-lg">${x.icon}</span><span class="flex-1 min-w-0 truncate text-sm font-bold text-slate-700">${esc(x.text)}</span><span class="text-[11px] font-extrabold text-slate-400 shrink-0">${esc(x.sub || '')}</span></button>`; };
+    let days, title, lead = 0;
     if (pcView === 'week') {
       const sd = new Date(pcSel + 'T12:00:00'), mon = addDays(sd, -((sd.getDay() + 6) % 7));
-      const days = Array.from({ length: 7 }, (_, i) => dkey(addDays(mon, i)));
+      days = Array.from({ length: 7 }, (_, i) => dkey(addDays(mon, i)));
       title = `${fmt(days[0])} – ${fmt(days[6])}`;
-      body = days.map(k => { const list = items(k); return `<div class="soft-card p-3 mb-2 ${k === pcSel ? 'ring-2 ring-pink-500' : ''}"><button data-pday="${k}" class="w-full flex items-center justify-between mb-1.5"><span class="text-xs font-extrabold ${k === today ? 'text-indigo-600' : 'text-slate-600'}">${longDay(k)}${k === today ? ' • Today' : ''}</span><span class="text-[10px] font-extrabold text-slate-400">${list.length ? list.length + (list.length === 1 ? ' item' : ' items') : ''}</span></button>${list.map((x, i) => itemBtn(k, x, i)).join('') || empty}</div>`; }).join('');
     } else {
-      const y = pcMonth.getFullYear(), mo = pcMonth.getMonth(), lead = (new Date(y, mo, 1).getDay() + 6) % 7, n = new Date(y, mo + 1, 0).getDate();
+      const y = pcMonth.getFullYear(), mo = pcMonth.getMonth(), n = new Date(y, mo + 1, 0).getDate();
+      lead = (new Date(y, mo, 1).getDay() + 6) % 7;
+      days = Array.from({ length: n }, (_, i) => `${y}-${String(mo + 1).padStart(2, '0')}-${String(i + 1).padStart(2, '0')}`);
       title = monthName(`${y}-${String(mo + 1).padStart(2, '0')}`);
-      let cells = DAYS.map(l => `<span class="text-center text-[10px] font-extrabold text-slate-400">${l}</span>`).join('') + '<span></span>'.repeat(lead);
-      for (let i = 1; i <= n; i++) {
-        const k = `${y}-${String(mo + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
-        const hol = holidayOn(k), ev = db().schedules.some(e => e.date === k && vis(e)), sc = (db().school || []).some(a => a.due === k && !a.done);
-        cells += `<button data-pday="${k}" class="relative flex flex-col items-center py-1.5 rounded-xl ${hol ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'} ${k === pcSel ? 'ring-2 ring-pink-500' : ''}"><span class="text-xs font-display font-bold ${k === today ? 'underline' : ''}">${i}</span><span class="flex gap-0.5 h-2 mt-0.5">${ev ? '<i class="w-1.5 h-1.5 rounded-full bg-indigo-500"></i>' : ''}${sc ? '<i class="w-1.5 h-1.5 rounded-full bg-rose-500"></i>' : ''}</span></button>`;
-      }
-      const list = items(pcSel).map((x, i) => itemBtn(pcSel, x, i)).join('') || empty;
-      body = `<div class="soft-card p-4 mb-4"><div class="grid grid-cols-7 gap-1.5">${cells}</div><p class="text-[10px] font-bold text-slate-400 mt-2">🔵 events · 🔴 deadlines · green = holiday · 🔒 = private (hidden from child)</p></div><div class="soft-card p-4 mb-4"><p class="text-xs font-extrabold text-slate-500 mb-2">${longDay(pcSel)}</p>${list}</div>`;
     }
+    const dots = k => [...new Set(items(k).filter(x => !x.r).map(x => x.col))].slice(0, 3).map(c => `<i class="w-1.5 h-1.5 rounded-full" style="background:${colHex(c)}"></i>`).join('');
+    const cells = DAYS.map(l => `<span class="text-center text-[10px] font-extrabold text-slate-400">${l}</span>`).join('') + '<span></span>'.repeat(lead)
+      + days.map(k => `<button data-pday="${k}" class="relative flex flex-col items-center ${pcView === 'week' ? 'py-3' : 'py-1.5'} rounded-xl ${holidayOn(k) ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'} ${k === pcSel ? 'ring-2 ring-pink-500' : ''}"><span class="text-xs font-display font-bold ${k === today ? 'underline' : ''}">${+k.slice(8)}</span><span class="flex gap-0.5 h-2 mt-0.5">${dots(k)}</span></button>`).join('');
+    const list = items(pcSel).map((x, i) => rowBtn(pcSel, x, i)).join('') || '<p class="text-xs text-slate-400 font-bold px-1 py-2">Nothing planned.</p>';
     const toggle = ['week', 'month'].map(v => `<button data-pview="${v}" class="px-3 py-1 rounded-full text-[11px] font-extrabold ${pcView === v ? ON.join(' ') : 'bg-slate-100 text-slate-500'}">${v === 'week' ? 'Week' : 'Month'}</button>`).join('');
     m.innerHTML = hdr('Calendar', '<button data-padde aria-label="Add event" class="w-11 h-11 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white text-2xl leading-none font-bold shadow-md">+</button>')
-      + `<div class="flex items-center justify-between mb-3"><div class="flex gap-1">${toggle}</div><button data-ptoday class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-white border border-purple-100 text-purple-600">Today</button></div>`
-      + `<div class="flex items-center justify-between mb-3"><button data-pstep="-1" class="w-9 h-9 rounded-full bg-slate-100 font-bold text-slate-600">‹</button><span class="font-display font-bold text-base text-slate-800">${title}</span><button data-pstep="1" class="w-9 h-9 rounded-full bg-slate-100 font-bold text-slate-600">›</button></div>`
-      + body;
+      + `<div class="soft-card p-4 mb-4"><div class="flex items-center justify-between mb-3"><div class="flex gap-1">${toggle}</div><button data-ptoday class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-white border border-purple-100 text-purple-600">Today</button></div><div class="flex items-center justify-between mb-3"><button data-pstep="-1" class="w-9 h-9 rounded-full bg-slate-100 font-bold text-slate-600">‹</button><span class="font-display font-bold text-sm text-slate-800">${title}</span><button data-pstep="1" class="w-9 h-9 rounded-full bg-slate-100 font-bold text-slate-600">›</button></div><div class="grid grid-cols-7 gap-1.5">${cells}</div><p class="text-[10px] font-bold text-slate-400 mt-2">Dots = colours of your events & to-dos · 🔒 private · green = holiday</p></div><div class="soft-card p-4 mb-4"><p class="text-xs font-extrabold text-slate-500 mb-2">${longDay(pcSel)}</p>${list}</div>`;
   }
   function renderParent() { renderParentHome(); renderParentTodo(); renderParentCal(); }
-  $('pHomeMount').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.pgo) { if (b.dataset.pgo === 'insights') insTab = 'lensa'; A.go(b.dataset.pgo); } };
+  $('pHomeMount').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.hasAttribute('data-pprofile')) return parentProfileSheet(); if (b.dataset.pgo) { if (b.dataset.pgo === 'insights') insTab = 'lensa'; A.go(b.dataset.pgo); } };
   $('pTodoMount').onclick = e => {
     const b = e.target.closest('button'); if (!b) return; const key = pTab === 'todo' ? 'todos' : 'shop';
     if (b.dataset.ptab) { pTab = b.dataset.ptab; renderParentTodo(); }
-    else if (b.hasAttribute('data-padd')) { const t = $('pAdd').value.trim(); if (!t) return; PT()[key].push({ id: 'p' + Date.now().toString(36), text: t, done: false, prio: 0 }); A.save(); A.renderAll(); }
+    else if (b.hasAttribute('data-padd')) { const t = $('pAdd').value.trim(); if (!t) return; PT()[key].push({ id: 'p' + Date.now().toString(36), text: t, note: '', date: '', done: false, prio: 0 }); A.save(); A.renderAll(); }
+    else if (b.hasAttribute('data-pnew')) itemSheet(null, key, $('pAdd').value.trim());
     else if (b.dataset.pck) { const x = PT()[key].find(i => i.id === b.dataset.pck); if (x) { x.done = !x.done; A.save(); A.renderAll(); } }
-    else if (b.dataset.ped) itemSheet(b.dataset.ped);
+    else if (b.dataset.ped) itemSheet(b.dataset.ped, key);
     else if (b.hasAttribute('data-pclear')) { PT()[key] = PT()[key].filter(x => !x.done); A.save(); A.renderAll(); }
   };
   $('pTodoMount').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'pAdd') $('pTodoMount').querySelector('[data-padd]').click(); });
@@ -4171,6 +4242,10 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
     if (!$('mgSwitch') && $('freshDayBtn')) {
       $('freshDayBtn').insertAdjacentHTML('beforebegin', '<button id="mgSwitch" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-teal-50 text-teal-700 font-extrabold text-sm border border-teal-200 transition"></button>');
       $('mgSwitch').onclick = switchMode;
+    }
+    if (!$('mgPProfile') && $('freshDayBtn')) {
+      $('freshDayBtn').insertAdjacentHTML('beforebegin', '<button id="mgPProfile" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-teal-50 text-teal-700 font-extrabold text-sm border border-teal-200 transition">🧑 Edit parent profile</button>');
+      $('mgPProfile').onclick = () => { $('closeDrawerBtn')?.click(); parentProfileSheet(); };
     }
     if ($('mgSwitch')) $('mgSwitch').textContent = parentMode() ? '🧒 Switch to Child' : '👨‍👩‍👧 Switch to Parent';
     if (!$('mgSettings') && $('freshDayBtn')) {
@@ -4211,6 +4286,10 @@ Jangan mengulang atau meniru soal-soal ini: ${JSON.stringify(seenList(subject).s
   window.ASAHX = { render() { migrate(); migrateDiary(); migratePin(); migrateInsight(); rebuild(); renderSched(); renderHome(); renderDiary(); renderInsight(); renderParent(); inject(); } };
   setInterval(renderHome, 60000);
   A.renderAll();
+  try {
+    const ts = +localStorage.getItem(PKEY);
+    if (ts && Date.now() - ts < PMAX && db().pinHash) enterParent(); else localStorage.removeItem(PKEY);
+  } catch (e) {}
 })();
 
 </script>
